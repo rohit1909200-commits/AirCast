@@ -33,3 +33,4 @@ Thumbs.db
 # Temporary files
 *.tmp
 models/aqi_regression/random_forest_regressor.pkl 
+.env 
