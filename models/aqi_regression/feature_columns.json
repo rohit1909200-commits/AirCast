@@ -1,0 +1,22 @@
+[
+    "City",
+    "aqi_lag_1",
+    "aqi_lag_2",
+    "aqi_lag_3",
+    "aqi_lag_7",
+    "aqi_lag_14",
+    "aqi_lag_30",
+    "aqi_rolling_mean_3",
+    "aqi_rolling_mean_7",
+    "aqi_rolling_mean_14",
+    "aqi_rolling_mean_30",
+    "history_count_7",
+    "history_count_30",
+    "month",
+    "day_of_week",
+    "day_of_year",
+    "month_sin",
+    "month_cos",
+    "day_of_year_sin",
+    "day_of_year_cos"
+]

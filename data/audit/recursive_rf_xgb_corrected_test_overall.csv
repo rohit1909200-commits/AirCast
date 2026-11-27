@@ -1,0 +1,5 @@
+Model,Rows,MAE,RMSE,R2,Category_Accuracy_Pct
+Persistence,4826,32.715,51.175,0.421,56.28
+Random Forest,4826,36.538,50.736,0.4308,50.5
+XGBoost,4826,36.372,50.609,0.4337,53.5
+Weighted Ensemble,4826,36.372,50.609,0.4337,53.5

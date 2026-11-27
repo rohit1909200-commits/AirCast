@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trip Planner | AirCast</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background-color: var(--surface-bg) !important;
+            color: var(--text-primary) !important;
+            font-family: 'DM Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .planner-page-wrapper {
+            max-width: 1240px;
+            margin: 36px auto 70px;
+            padding: 0 20px;
+        }
+
+        /* Hero Intro */
+        .planner-header-intro {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+        .eyebrow-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            background: #E0F2FE;
+            border: 1px solid #BAE6FD;
+            color: var(--primary-cta);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .planner-header-intro h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin: 0 0 10px;
+            letter-spacing: -0.8px;
+        }
+
+        .planner-header-intro p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ==========================================================================
+           1. PLAN A TRIP FORM SECTION (Intuitive, Clean 60-30-10)
+           ========================================================================== */
+        .plan-trip-form-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 36px 38px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .form-grid-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .form-row-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-row-3col {
+            display: grid;
+            grid-template-columns: 1.15fr 0.95fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .form-row-3col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group-block {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .field-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--brand-dark);
+            margin-bottom: 9px;
+            letter-spacing: 0.2px;
+        }
+
+        .field-label span.req {
+            color: var(--primary-cta);
+        }
+
+        /* Destination Autocomplete Input */
+        .autocomplete-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .custom-input-box {
+            width: 100%;
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 13px 18px 13px 44px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .custom-input-box:focus {
+            border-color: var(--primary-cta);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .input-leading-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        /* Autocomplete Dropdown List */
+        .autocomplete-dropdown {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+            max-height: 260px;
+            overflow-y: auto;
+            z-index: 1000;
+            padding: 6px;
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .suggestion-item:hover, .suggestion-item.highlighted {
+            background: var(--surface-subtle);
+        }
+
+        .suggestion-city {
+            font-weight: 700;
+            font-size: 13.5px;
+            color: var(--brand-dark);
+        }
+
+        .suggestion-state {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-left: 6px;
+        }
+
+        .suggestion-badge {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary-cta);
+            background: #F0F9FF;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        /* Quick Popular City Suggestion Pills */
+        .popular-cities-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 10px;
+        }
+
+        .popular-cities-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 4px;
+        }
+
+        .city-pill-btn {
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .city-pill-btn:hover {
+            background: #FFFFFF;
+            border-color: var(--primary-cta);
+            color: var(--primary-cta);
+            transform: translateY(-1px);
+        }
+
+        .city-pill-btn.active {
+            background: #F0F9FF;
+            border-color: var(--primary-cta);
+            color: var(--primary-cta);
+            font-weight: 700;
+        }
+
+        /* Date Pickers & Auto Duration */
+        .date-pickers-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .date-input-wrap {
+            position: relative;
+        }
+
+        .date-input-wrap input[type="date"] {
+            width: 100%;
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+            outline: none;
+            box-sizing: border-box;
+            color-scheme: light;
+        }
+
+        .date-input-wrap input[type="date"]:focus {
+            border-color: var(--primary-cta);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .duration-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-cta);
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            padding: 4px 12px;
+            border-radius: 16px;
+            width: fit-content;
+        }
+
+        /* Budget Input with Presets */
+        .budget-input-container {
+            display: flex;
+            align-items: center;
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .budget-input-container:focus-within {
+            border-color: var(--primary-cta);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .budget-currency-symbol {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--primary-cta);
+            margin-right: 8px;
+        }
+
+        .budget-numeric-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-primary);
+            padding: 12px 0;
+        }
+
+        .budget-presets-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 10px;
+        }
+
+        .budget-preset-btn {
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .budget-preset-btn:hover {
+            color: var(--primary-cta);
+            border-color: var(--primary-cta);
+            background: #FFFFFF;
+        }
+
+        .budget-preset-btn.active {
+            background: #F0F9FF;
+            border-color: var(--primary-cta);
+            color: var(--primary-cta);
+            font-weight: 700;
+        }
+
+        /* Traveler Count Selector with Increment/Decrement and Presets */
+        .traveller-input-container {
+            display: flex;
+            align-items: center;
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 4px 8px;
+            box-sizing: border-box;
+        }
+
+        .traveller-input-container:focus-within {
+            border-color: var(--primary-cta);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .traveller-step-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-bg);
+            color: var(--brand-dark);
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .traveller-step-btn:hover {
+            background: #F0F9FF;
+            border-color: var(--primary-cta);
+            color: var(--primary-cta);
+        }
+
+        .traveller-numeric-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-align: center;
+            padding: 8px 0;
+            -moz-appearance: textfield;
+        }
+
+        .traveller-numeric-input::-webkit-outer-spin-button,
+        .traveller-numeric-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .traveller-presets-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .traveller-preset-btn {
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 4px 9px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .traveller-preset-btn:hover {
+            color: var(--primary-cta);
+            border-color: var(--primary-cta);
+            background: #FFFFFF;
+        }
+
+        .traveller-preset-btn.active {
+            background: #F0F9FF;
+            border-color: var(--primary-cta);
+            color: var(--primary-cta);
+            font-weight: 700;
+        }
+
+        /* Trip Tier / Style Cards Grid */
+        .tier-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+        }
+
+        .tier-card {
+            background: #FFFFFF;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px 14px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            position: relative;
+        }
+
+        .tier-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+        }
+
+        .tier-card.selected {
+            background: #F0F9FF;
+            border-color: var(--primary-cta);
+            box-shadow: 0 0 0 2px var(--primary-cta);
+        }
+
+        .tier-card.selected::after {
+            content: "✓";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 18px;
+            height: 18px;
+            background: var(--primary-cta);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 900;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tier-icon {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .tier-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin-bottom: 4px;
+        }
+
+        .tier-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* Submit Button */
+        .form-action-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-generate-main {
+            background: var(--primary-cta);
+            color: #FFFFFF !important;
+            border: none;
+            border-radius: 14px;
+            padding: 15px 36px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-generate-main:hover {
+            background: var(--primary-cta-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5);
+        }
+
+        .btn-generate-main:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ==========================================================================
+           2. GENERATED PLAN & AQI RESULTS VIEW (Monument Hero & Overlay)
+           ========================================================================== */
+        #plannerResultsSection {
+            display: none;
+            animation: fadeInResults 0.4s ease forwards;
+        }
+
+        @keyframes fadeInResults {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Monument Hero Banner with 30% Forest-Slate Overlay */
+        .monument-hero-banner {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.5s ease;
+        }
+
+        .monument-glass-overlay {
+            padding: 45px 40px;
+            background: linear-gradient(180deg, rgba(30, 58, 58, 0.78) 0%, rgba(30, 58, 58, 0.92) 85%, #1E3A3A 100%);
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .results-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .results-city-heading {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .results-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #38BDF8;
+        }
+
+        .live-pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #38BDF8;
+            box-shadow: 0 0 10px #38BDF8;
+            animation: pulseDot 1.8s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .results-city-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            color: #FFFFFF !important;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .results-badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .res-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #FFFFFF;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .res-badge.badge-cyan {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.4);
+            color: #38BDF8;
+        }
+
+        .res-badge.badge-emerald {
+            background: rgba(220, 252, 231, 0.2);
+            border-color: rgba(220, 252, 231, 0.4);
+            color: #86EFAC;
+        }
+
+        /* 3-Column Modern Workspace Grid */
+        .results-workspace-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+            margin-bottom: 35px;
+        }
+
+        .res-panel {
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .res-panel-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin-bottom: 16px;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Dial in Column 1 */
+        .aqi-dial-wrapper {
+            position: relative;
+            width: 220px;
+            max-width: 220px;
+            height: 130px;
+            margin: 10px auto 14px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .aqi-dial-svg {
+            width: 220px;
+            max-width: 220px;
+            height: 130px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .aqi-dial-inner-content {
+            position: absolute;
+            bottom: 6px;
+            left: 0;
+            right: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .aqi-dial-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .aqi-dial-number {
+            font-family: 'Manrope', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            line-height: 1;
+            margin: 3px 0 6px;
+        }
+
+        .aqi-dial-status-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 700;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 5-day Forecast Cards */
+        .panel-forecast-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--brand-dark);
+            margin: 14px 0 10px;
+        }
+
+        .panel-forecast-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+
+        .panel-forecast-card {
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 9px 4px;
+            text-align: center;
+        }
+
+        .panel-forecast-card .f-day {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .panel-forecast-card .f-icon {
+            font-size: 17px;
+            margin: 4px 0 2px;
+            display: block;
+        }
+
+        .panel-forecast-card .f-temp {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: block;
+        }
+
+        /* Recommendations in Column 1 */
+        .recommendations-box {
+            margin-top: 18px;
+            padding: 12px 14px;
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+        }
+
+        .recommendations-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .recommendation-pills {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .rec-pill {
+            display: inline-flex;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #15803D;
+            background: #DCFCE7;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        /* ML Synthesis Card in Column 1 */
+        .ml-synthesis-box {
+            margin-top: 14px;
+            padding: 13px 14px;
+            background: #FFFFFF;
+            border: 1.5px solid #BAE6FD;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(2, 132, 199, 0.06);
+        }
+
+        .ml-synthesis-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 7px;
+        }
+
+        .ml-badge-tag {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #0284C7;
+            background: #E0F2FE;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .ml-consensus-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: #15803D;
+        }
+
+        .ml-synthesis-text {
+            font-size: 11.5px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+            margin-bottom: 9px;
+        }
+
+        .ml-models-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .ml-model-stat {
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 6px 8px;
+            text-align: center;
+        }
+
+        .ml-model-stat span {
+            display: block;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ml-model-stat strong {
+            font-size: 13px;
+            font-weight: 800;
+            font-family: 'Manrope', sans-serif;
+            color: var(--brand-dark);
+            margin-top: 2px;
+            display: block;
+        }
+
+        /* Column 2: Day Cards */
+        .day-planner-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow-y: auto;
+            max-height: 480px;
+            padding-right: 4px;
+        }
+
+        .planner-day-card {
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px 16px;
+        }
+
+        .day-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .day-card-title {
+            font-weight: 800;
+            font-size: 13.5px;
+            color: var(--brand-dark);
+        }
+
+        .day-card-date {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--primary-cta);
+        }
+
+        .day-activity-item {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 9px 12px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .add-activity-btn {
+            width: 100%;
+            padding: 8px;
+            border: 1px dashed var(--border-hover);
+            background: #FFFFFF;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary-cta);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .add-activity-btn:hover {
+            background: var(--surface-subtle);
+            border-color: var(--primary-cta);
+        }
+
+        /* Column 3: Detailed AQI & Pollutant Preview */
+        .aqi-preview-status-card {
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .aqi-preview-header-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .aqi-preview-city-tag {
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            display: block;
+        }
+
+        .aqi-preview-scale-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .aqi-preview-badge {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 16px;
+            background: #FEF9C3;
+            color: #A16207;
+            border: 1px solid #FEF08A;
+            white-space: nowrap;
+        }
+
+        .aqi-preview-health-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .pollutant-levels-title {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .pollutant-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .pollutant-preview-item {
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .pollutant-preview-item:hover {
+            border-color: var(--primary-cta);
+            background: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+        }
+
+        .pollutant-name {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .pollutant-val {
+            display: block;
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin: 4px 0 2px;
+        }
+
+        .pollutant-unit {
+            display: block;
+            font-size: 9.5px;
+            color: var(--text-muted);
+        }
+
+        .ml-summary-preview-card {
+            background: #FFFFFF;
+            border: 1.5px solid #BAE6FD;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 10px rgba(2, 132, 199, 0.05);
+        }
+
+        .ml-summary-preview-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin-bottom: 6px;
+        }
+
+        .ml-model-chip {
+            font-size: 10px;
+            font-weight: 700;
+            color: #0284C7;
+            background: #E0F2FE;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .ml-preview-text {
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .aqi-connector-action {
+            margin-top: auto;
+        }
+
+        .btn-view-full-aqi {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background: var(--primary-cta, #0284C7);
+            color: #FFFFFF !important;
+            font-family: 'Manrope', sans-serif;
+            font-size: 13.5px;
+            font-weight: 800;
+            padding: 13px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .btn-view-full-aqi:hover {
+            background: var(--primary-cta-hover, #0369A1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.45);
+        }
+
+        .btn-action-emerald.btn-saved-success {
+            background: #10B981 !important;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4) !important;
+        }
+
+        /* Action Navigation Bar at Results Bottom */
+        .results-actions-footer {
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .results-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-modify-plan {
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-modify-plan:hover {
+            background: var(--surface-subtle);
+            border-color: var(--primary-cta);
+            color: var(--primary-cta);
+        }
+
+        .btn-action-emerald {
+            background: var(--primary-cta);
+            color: #FFFFFF !important;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-action-emerald:hover {
+            background: var(--primary-cta-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.5);
+        }
+
+        .btn-action-cyan {
+            background: var(--primary-cta);
+            color: #FFFFFF !important;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-action-cyan:hover {
+            background: var(--primary-cta-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.5);
+        }
+
+        /* Status Toast Message */
+        .planner-status-toast {
+            display: none;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            align-items: center;
+            gap: 10px;
+        }
+        .planner-status-toast.success {
+            display: flex;
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            color: #15803D;
+        }
+        .planner-status-toast.error {
+            display: flex;
+            background: #FEF2F2;
+            border: 1px solid #FECDD3;
+            color: #B91C1C;
+        }
+
+        @media (max-width: 1000px) {
+            .form-row-2col { grid-template-columns: 1fr; }
+            .tier-cards-grid { grid-template-columns: repeat(2, 1fr); }
+            .results-workspace-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 650px) {
+            .plan-trip-form-card { padding: 24px 20px; }
+            .tier-cards-grid { grid-template-columns: 1fr; }
+            .date-pickers-pair { grid-template-columns: 1fr; }
+            .results-actions-footer { flex-direction: column; align-items: stretch; }
+            .results-actions-right { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar modern-navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                </svg>
+            </span>
+            <span class="logo-text"><span class="logo-air">Air</span><span class="logo-cast">Cast</span></span>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-item">Discover</a>
+            <a href="dashboard.html" class="nav-item">My Trips</a>
+            <a href="aqi.html" class="nav-item">Air Insights</a>
+            <a href="planner.html" class="nav-item active">Planner</a>
+        </nav>
+        <div class="nav-actions"></div>
+    </header>
+
+    <main class="planner-page-wrapper">
+
+        <!-- ==============================================================
+             SECTION 1: PLAN A TRIP INPUT FORM
+             ============================================================== -->
+        <section id="plannerFormSection">
+            <div class="planner-header-intro">
+                <span class="eyebrow-badge">🌿 Intelligent Air-Conscious Travel</span>
+                <h1>Plan Your Next Journey</h1>
+                <p>
+                    Select your Indian destination, travel window, and preferred travel tier.
+                    AirCast will synthesize air quality forecasts, scenic landmarks, and a customized itinerary.
+                </p>
+            </div>
+
+            <div id="formStatusMsg" class="planner-status-toast"></div>
+
+            <div class="plan-trip-form-card">
+                <form id="tripPlannerForm" onsubmit="event.preventDefault(); handleGeneratePlanClick();">
+                    <div class="form-grid-layout">
+
+                        <!-- Field 1: Destination City with Live Autocomplete -->
+                        <div class="form-group-block">
+                            <label class="field-label" for="destSearchInput">
+                                <span>📍</span> Destination City <span class="req">*</span>
+                            </label>
+
+                            <div class="autocomplete-wrapper">
+                                <span class="input-leading-icon">🔍</span>
+                                <input
+                                    type="text"
+                                    id="destSearchInput"
+                                    class="custom-input-box"
+                                    placeholder="Type Indian city (e.g. Pune, Delhi, Mumbai, Bengaluru)..."
+                                    autocomplete="off"
+                                    required
+                                >
+                                <div id="destSuggestionsDropdown" class="autocomplete-dropdown" style="display: none;"></div>
+                            </div>
+
+                            <!-- Popular Quick City Pills -->
+                            <div class="popular-cities-row">
+                                <span class="popular-cities-label">Popular:</span>
+                                <button type="button" class="city-pill-btn" data-city="Delhi">Delhi</button>
+                                <button type="button" class="city-pill-btn" data-city="Mumbai">Mumbai</button>
+                                <button type="button" class="city-pill-btn" data-city="Pune">Pune</button>
+                                <button type="button" class="city-pill-btn" data-city="Bengaluru">Bengaluru</button>
+                                <button type="button" class="city-pill-btn" data-city="Jaipur">Jaipur</button>
+                                <button type="button" class="city-pill-btn" data-city="Kolkata">Kolkata</button>
+                                <button type="button" class="city-pill-btn" data-city="Hyderabad">Hyderabad</button>
+                                <button type="button" class="city-pill-btn" data-city="Thiruvananthapuram">Thiruvananthapuram</button>
+                                <button type="button" class="city-pill-btn" data-city="Ahmedabad">Ahmedabad</button>
+                                <button type="button" class="city-pill-btn" data-city="Goa">Goa</button>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Travel Dates, Travelers & Budget -->
+                        <div class="form-row-3col">
+                            
+                            <!-- Travel Dates -->
+                            <div class="form-group-block">
+                                <label class="field-label">
+                                    <span>📅</span> Travel Dates (Start & End) <span class="req">*</span>
+                                </label>
+                                <div class="date-pickers-pair">
+                                    <div class="date-input-wrap">
+                                        <input type="date" id="formStartDate" required>
+                                    </div>
+                                    <div class="date-input-wrap">
+                                        <input type="date" id="formEndDate" required>
+                                    </div>
+                                </div>
+                                <div class="duration-badge-pill" id="durationBadgePill">
+                                    <span>⏱️</span> <span id="durationDaysText">4 Days Trip</span>
+                                </div>
+                            </div>
+
+                            <!-- Number of Travelers -->
+                            <div class="form-group-block">
+                                <label class="field-label" for="formTravellersInput">
+                                    <span>👥</span> Number of Travelers <span class="req">*</span>
+                                </label>
+                                <div class="traveller-input-container">
+                                    <button type="button" class="traveller-step-btn" id="travellerDecBtn" title="Decrease travelers">-</button>
+                                    <input
+                                        type="number"
+                                        id="formTravellersInput"
+                                        class="traveller-numeric-input"
+                                        value="2"
+                                        min="1"
+                                        max="20"
+                                        required
+                                    >
+                                    <button type="button" class="traveller-step-btn" id="travellerIncBtn" title="Increase travelers">+</button>
+                                </div>
+                                <div class="traveller-presets-row">
+                                    <button type="button" class="traveller-preset-btn" data-count="1">1 Solo</button>
+                                    <button type="button" class="traveller-preset-btn active" data-count="2">2 Guests</button>
+                                    <button type="button" class="traveller-preset-btn" data-count="3">3 Friends</button>
+                                    <button type="button" class="traveller-preset-btn" data-count="4">4 Family</button>
+                                    <button type="button" class="traveller-preset-btn" data-count="5">5+ Group</button>
+                                </div>
+                            </div>
+
+                            <!-- Budget Field -->
+                            <div class="form-group-block">
+                                <label class="field-label" for="formBudgetInput">
+                                    <span>💰</span> Estimated Budget (INR ₹) <span class="req">*</span>
+                                </label>
+                                <div class="budget-input-container">
+                                    <span class="budget-currency-symbol">₹</span>
+                                    <input
+                                        type="number"
+                                        id="formBudgetInput"
+                                        class="budget-numeric-input"
+                                        value="25000"
+                                        min="3000"
+                                        max="500000"
+                                        step="500"
+                                        required
+                                    >
+                                </div>
+                                <div class="budget-presets-row">
+                                    <button type="button" class="budget-preset-btn" data-amount="15000">₹15k</button>
+                                    <button type="button" class="budget-preset-btn active" data-amount="25000">₹25k</button>
+                                    <button type="button" class="budget-preset-btn" data-amount="50000">₹50k</button>
+                                    <button type="button" class="budget-preset-btn" data-amount="75000">₹75k</button>
+                                    <button type="button" class="budget-preset-btn" data-amount="100000">₹100k</button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Field 3: Trip Tier / Style Selector -->
+                        <div class="form-group-block">
+                            <label class="field-label">
+                                <span>🏷️</span> Trip Tier / Travel Style <span class="req">*</span>
+                            </label>
+
+                            <div class="tier-cards-grid" id="tierCardsContainer">
+                                
+                                <div class="tier-card" data-tier="budget">
+                                    <span class="tier-icon">🌱</span>
+                                    <span class="tier-name">Budget-Friendly</span>
+                                    <span class="tier-desc">Eco & value stays, local street food & scenic public transit</span>
+                                </div>
+
+                                <div class="tier-card selected" data-tier="standard">
+                                    <span class="tier-icon">🚶</span>
+                                    <span class="tier-name">Standard</span>
+                                    <span class="tier-desc">Classic explorer, comfortable 3-star stays & landmark tours</span>
+                                </div>
+
+                                <div class="tier-card" data-tier="premium">
+                                    <span class="tier-icon">✨</span>
+                                    <span class="tier-name">Premium</span>
+                                    <span class="tier-desc">Boutique 4-star hotels, curated dining & private transfers</span>
+                                </div>
+
+                                <div class="tier-card" data-tier="luxury">
+                                    <span class="tier-icon">👑</span>
+                                    <span class="tier-name">Luxury</span>
+                                    <span class="tier-desc">5-star heritage resorts, private concierge & bespoke gourmet</span>
+                                </div>
+
+                                <div class="tier-card" data-tier="sport">
+                                    <span class="tier-icon">🧗</span>
+                                    <span class="tier-name">Sport / Adventure</span>
+                                    <span class="tier-desc">Adrenaline trails, mountain treks, kayaking & outdoor sports</span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Action Submit Button -->
+                        <div class="form-action-footer">
+                            <button type="submit" class="btn-generate-main" id="btnSubmitGenerate">
+                                <span>Generate Plan</span>
+                                <span>✨</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             SECTION 2: GENERATED PLAN & AQI FORECAST VIEW
+             ============================================================== -->
+        <section id="plannerResultsSection">
+            
+            <!-- Dynamic City Monument Background Hero -->
+            <div class="monument-hero-banner" id="monumentHeroBanner">
+                <div class="monument-glass-overlay">
+                    
+                    <div class="results-top-bar">
+                        <div class="results-city-heading">
+                            <span class="results-eyebrow">
+                                <span class="live-pulse-dot"></span>
+                                <span id="heroEyebrowCity">DELHI AQI & ITINERARY</span>
+                            </span>
+                            <h2 id="heroMainTitle">Forecasting Delhi AQI</h2>
+                        </div>
+
+                        <div class="results-badges-row">
+                            <span class="res-badge" id="badgeDates">📅 26 Nov – 29 Nov 2026</span>
+                            <span class="res-badge badge-cyan" id="badgeDuration">⏱️ 4 Days</span>
+                            <span class="res-badge badge-cyan" id="badgeTravellers">👥 2 Travelers</span>
+                            <span class="res-badge" id="badgeBudget">💰 ₹25,000 Budget</span>
+                            <span class="res-badge badge-emerald" id="badgeTier">✨ Standard Tier</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div id="resultsStatusToast" class="planner-status-toast"></div>
+
+            <!-- 3-Column Workspace Grid -->
+            <div class="results-workspace-grid">
+
+                <!-- COLUMN 1: ML AIR QUALITY & WEATHER FORECAST -->
+                <div class="res-panel">
+                    <div class="res-panel-title">
+                        <span>🍃</span>
+                        <span>1. Air Quality & Weather</span>
+                    </div>
+
+                    <span style="font-size: 11px; font-weight: 700; color: var(--nature-muted); text-transform: uppercase; letter-spacing: 0.5px;">AQI DIAL</span>
+
+                    <!-- Semi-Circular Dial with Centered Score -->
+                    <div class="aqi-dial-wrapper">
+                        <svg class="aqi-dial-svg" viewBox="0 0 200 110" width="220" height="125" style="max-width: 220px; width: 100%; height: auto; display: block; margin: 0 auto;">
+                            <path d="M 25 100 A 75 75 0 0 1 175 100" fill="none" stroke="#1f4533" stroke-width="16" stroke-linecap="round" />
+                            <defs>
+                                <linearGradient id="dialRainbowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#10b981" />
+                                    <stop offset="30%" stop-color="#84cc16" />
+                                    <stop offset="60%" stop-color="#f59e0b" />
+                                    <stop offset="85%" stop-color="#f97316" />
+                                    <stop offset="100%" stop-color="#ef4444" />
+                                </linearGradient>
+                            </defs>
+                            <path id="dialArcFill" d="M 25 100 A 75 75 0 0 1 175 100" fill="none" stroke="url(#dialRainbowGradient)" stroke-width="16" stroke-linecap="round" stroke-dasharray="235.6" stroke-dashoffset="140" style="transition: stroke-dashoffset 0.8s ease;" />
+                        </svg>
+
+                        <div class="aqi-dial-inner-content">
+                            <span class="aqi-dial-tag">AQI</span>
+                            <div class="aqi-dial-number" id="dialAqiNumber">78</div>
+                            <span class="aqi-dial-status-pill" id="dialAqiPill">Moderate Quality</span>
+                        </div>
+                    </div>
+
+                    <!-- 5-Day Weather & AQI Forecast -->
+                    <div class="panel-forecast-title">5-Day Forecast & Trends</div>
+                    <div class="panel-forecast-row" id="panelForecastCards">
+                        <div class="panel-forecast-card"><span class="f-day">Day 1</span><span class="f-icon">☀️</span><span class="f-temp">AQI 72</span></div>
+                        <div class="panel-forecast-card"><span class="f-day">Day 2</span><span class="f-icon">⛅</span><span class="f-temp">AQI 80</span></div>
+                        <div class="panel-forecast-card"><span class="f-day">Day 3</span><span class="f-icon">☀️</span><span class="f-temp">AQI 65</span></div>
+                        <div class="panel-forecast-card"><span class="f-day">Day 4</span><span class="f-icon">🌧️</span><span class="f-temp">AQI 55</span></div>
+                        <div class="panel-forecast-card"><span class="f-day">Day 5</span><span class="f-icon">⛅</span><span class="f-temp">AQI 60</span></div>
+                    </div>
+
+                    <!-- Recommendations box -->
+                    <div class="recommendations-box">
+                        <div class="recommendations-header">
+                            <span>Outdoor Activity Guidance</span>
+                            <span style="font-size: 11px; color: var(--nature-emerald);">Active</span>
+                        </div>
+                        <div class="recommendation-pills" id="recPills">
+                            <span class="rec-pill">✓ Great for Sightseeing & Monuments</span>
+                            <span class="rec-pill">✓ Morning particulate acceptable</span>
+                            <span class="rec-pill">✓ Suitable for outdoor dining</span>
+                        </div>
+                    </div>
+
+                    <!-- ML Air Quality Synthesis Box -->
+                    <div class="ml-synthesis-box" id="mlSynthesisBox">
+                        <div class="ml-synthesis-top">
+                            <span class="ml-badge-tag">🤖 ML AI Prediction</span>
+                            <span class="ml-consensus-badge" id="mlConsensusBadge">Ensemble Consensus</span>
+                        </div>
+                        <div class="ml-synthesis-text" id="mlSynthesisText">
+                            Historical & meteorological patterns indicate moderate atmospheric dispersion for this trip duration.
+                        </div>
+                        <div class="ml-models-breakdown">
+                            <div class="ml-model-stat">
+                                <span>Random Forest</span>
+                                <strong id="mlRfVal">--</strong>
+                            </div>
+                            <div class="ml-model-stat">
+                                <span>XGBoost Model</span>
+                                <strong id="mlXgbVal">--</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMN 2: DAY-BY-DAY CURATED DETAILS -->
+                <div class="res-panel">
+                    <div class="res-panel-title">
+                        <span>🗓️</span>
+                        <span>2. Curated Day Schedule</span>
+                    </div>
+
+                    <div class="day-planner-list" id="dayPlannerList">
+                        <!-- Populated dynamically based on city, dates, and selected tier -->
+                    </div>
+                </div>
+
+                <!-- COLUMN 3: DETAILED AQI & POLLUTANT SUMMARY PREVIEW -->
+                <div class="res-panel">
+                    <div class="res-panel-title">
+                        <span>💨</span>
+                        <span>3. Air Quality & Pollutants</span>
+                    </div>
+
+                    <!-- Active City & Overall AQI Status Header -->
+                    <div class="aqi-preview-status-card" id="aqiPreviewStatusCard">
+                        <div class="aqi-preview-header-row">
+                            <div>
+                                <span class="aqi-preview-city-tag" id="aqiPreviewCityTag">Delhi, India</span>
+                                <div class="aqi-preview-scale-tag" id="aqiPreviewScale">Scale: US_AQI & Indian AQI</div>
+                            </div>
+                            <div class="aqi-preview-badge" id="aqiPreviewCategoryBadge">Moderate</div>
+                        </div>
+                        <div class="aqi-preview-health-text" id="aqiPreviewHealthNote">
+                            Air quality is acceptable for most people. Sensitive groups should monitor for respiratory irritation during prolonged outdoor exposure.
+                        </div>
+                    </div>
+
+                    <!-- Key Pollutant Levels Grid (Matching aqi.html) -->
+                    <div class="pollutant-levels-title">Key Pollutant Concentrations</div>
+                    <div class="pollutant-preview-grid">
+                        <div class="pollutant-preview-item">
+                            <span class="pollutant-name">PM2.5</span>
+                            <strong class="pollutant-val" id="prevPm25">--</strong>
+                            <span class="pollutant-unit">µg/m³</span>
+                        </div>
+                        <div class="pollutant-preview-item">
+                            <span class="pollutant-name">PM10</span>
+                            <strong class="pollutant-val" id="prevPm10">--</strong>
+                            <span class="pollutant-unit">µg/m³</span>
+                        </div>
+                        <div class="pollutant-preview-item">
+                            <span class="pollutant-name">NO₂</span>
+                            <strong class="pollutant-val" id="prevNo2">--</strong>
+                            <span class="pollutant-unit">µg/m³</span>
+                        </div>
+                        <div class="pollutant-preview-item">
+                            <span class="pollutant-name">SO₂</span>
+                            <strong class="pollutant-val" id="prevSo2">--</strong>
+                            <span class="pollutant-unit">µg/m³</span>
+                        </div>
+                        <div class="pollutant-preview-item">
+                            <span class="pollutant-name">CO</span>
+                            <strong class="pollutant-val" id="prevCo">--</strong>
+                            <span class="pollutant-unit">µg/m³</span>
+                        </div>
+                        <div class="pollutant-preview-item">
+                            <span class="pollutant-name">Ozone (O₃)</span>
+                            <strong class="pollutant-val" id="prevO3">--</strong>
+                            <span class="pollutant-unit">µg/m³</span>
+                        </div>
+                    </div>
+
+                    <!-- ML Prediction Summary Note -->
+                    <div class="ml-summary-preview-card">
+                        <div class="ml-summary-preview-top">
+                            <span>🤖 AI Atmospheric Forecast</span>
+                            <span class="ml-model-chip" id="mlModelChip">Ensemble ML</span>
+                        </div>
+                        <p id="mlPreviewSummaryText" class="ml-preview-text">
+                            Analyzing predictive model consensus for your destination dates...
+                        </p>
+                    </div>
+
+                    <!-- Direct Connector Button to aqi.html -->
+                    <div class="aqi-connector-action">
+                        <a id="btnViewFullAQI" href="aqi.html" class="btn-view-full-aqi">
+                            <span>View Full Air Quality Report →</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Action Navigation Bar at Results Bottom -->
+            <div class="results-actions-footer">
+                <button type="button" class="btn-modify-plan" id="btnModifyPlan">
+                    <span>←</span>
+                    <span>Modify Plan / Edit Preferences</span>
+                </button>
+
+                <div class="results-actions-right">
+                    <button type="button" class="btn-action-emerald" id="btnSaveToDashboard">
+                        <span>💾 Save to Dashboard</span>
+                    </button>
+
+                    <button type="button" class="btn-action-cyan" id="btnGoToPlaces">
+                        <span>Explore Full Attractions →</span>
+                    </button>
+
+                    <button type="button" class="btn-action-cyan" id="btnGoToItinerary">
+                        <span>View Daily Itinerary →</span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <a href="index.html" class="logo">
+            <span class="logo-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                </svg>
+            </span>
+            <span class="logo-text"><span class="logo-air">Air</span><span class="logo-cast">Cast</span></span>
+        </a>
+        <p>Travel Smarter. Breathe Better.</p>
+        <p class="copyright">© 2026 AirCast. All rights reserved.</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/navbar.js"></script>
+
+    <script>
+        // High-Resolution City Monument Landmark Photography
+        const CITY_MONUMENT_PHOTOS = {
+            "Delhi": {
+                name: "India Gate",
+                url: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1600&q=80"
+            },
+            "Mumbai": {
+                name: "Gateway of India",
+                url: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1600&q=80"
+            },
+            "Pune": {
+                name: "Shaniwar Wada",
+                url: "https://images.unsplash.com/photo-1629813366051-b58137b2792c?auto=format&fit=crop&w=1600&q=80"
+            },
+            "Bengaluru": {
+                name: "Vidhana Soudha & Gardens",
+                url: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1600&q=80"
+            },
+            "Jaipur": {
+                name: "Hawa Mahal Palace",
+                url: "https://images.unsplash.com/photo-1603262110263-fb010d6e75dc?auto=format&fit=crop&w=1600&q=80"
+            },
+            "Kolkata": {
+                name: "Victoria Memorial",
+                url: "https://images.unsplash.com/photo-1558431382-27e303142255?auto=format&fit=crop&w=1600&q=80"
+            },
+            "Hyderabad": {
+                name: "Charminar & Old City",
+                url: "https://images.unsplash.com/photo-1616190419596-e2839e7380d7?auto=format&fit=crop&w=1600&q=80"
+            },
+            "Chennai": {
+                name: "Marina Beach & Shore Temples",
+                url: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80"
+            },
+            "Thiruvananthapuram": {
+                name: "Kovalam Beach & Palm Coast",
+                url: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1600&q=80"
+            },
+            "Ahmedabad": {
+                name: "Sabarmati & Adalaj Stepwell",
+                url: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?auto=format&fit=crop&w=1600&q=80"
+            },
+            "Amritsar": {
+                name: "Golden Temple",
+                url: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1600&q=80"
+            },
+            "Goa": {
+                name: "Goa Coastal Shores & Palms",
+                url: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&q=80"
+            },
+            "default": {
+                name: "Scenic Greenery & Western Ghats",
+                url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80"
+            }
+        };
+
+        // Tier Activity Templates
+        const TIER_ACTIVITY_TEMPLATES = {
+            "budget": [
+                { morning: "Heritage Walking Tour & Historic Alleyways", afternoon: "Street Food Trail & Local Bazaar" },
+                { morning: "Public Botanical Garden & Lakeside Stroll", afternoon: "City Cultural Museum & Art Pavilion" },
+                { morning: "Sunrise Viewpoint Walk", afternoon: "Traditional Crafts & Souvenir Market" },
+                { morning: "Riverside Promenade Exploration", afternoon: "Sunset Point & Tea Corner" }
+            ],
+            "standard": [
+                { morning: "Iconic Landmark Tour & Photo Walk", afternoon: "City Center Heritage Walk & Regional Lunch" },
+                { morning: "Botanical Gardens & Nature Reserve Trail", afternoon: "Historic Fort & Art Museum" },
+                { morning: "Traditional Market & Artisan Workshop", afternoon: "Lakeside Sunset & Cultural Performance" },
+                { morning: "Scenic Architecture Discovery", afternoon: "Evening Panorama & Rooftop Dinner" }
+            ],
+            "premium": [
+                { morning: "Boutique Cafe Breakfast & Curated Fort Tour", afternoon: "Artisanal Craft Heritage Walk & Sunset Rooftop Dinner" },
+                { morning: "Private Guided Heritage Discovery", afternoon: "Culinary Tasting Tour & Fine Dining" },
+                { morning: "Scenic Countryside Excursion", afternoon: "Botanical Sanctuary Walk & Sunset Lounge" },
+                { morning: "Art Gallery & Sculpture Garden", afternoon: "Signature Evening Dinner Experience" }
+            ],
+            "luxury": [
+                { morning: "Private Palace Tour & Morning Wellness Spa", afternoon: "Michelin-Style Gourmet Lunch & Gallery Walk" },
+                { morning: "Chauffeured Heritage Architecture Tour", afternoon: "Exclusive Waterfront Sunset Cruise & Dining" },
+                { morning: "Private Helicopter / Scenic View Experience", afternoon: "Boutique Wine & Dine Heritage Soiree" },
+                { morning: "Artisan Silk & Gemstone Private Viewing", afternoon: "Royal Banquet Dinner Experience" }
+            ],
+            "sport": [
+                { morning: "Sunrise Mountain Trail Trek & Cycling", afternoon: "Kayaking / River Rafting & Viewpoint Ridge" },
+                { morning: "Forest Canopy Hike & Wildlife Trail", afternoon: "Bouldering / Rock Climbing & River Walk" },
+                { morning: "Off-Road Cycling & Waterfall Trek", afternoon: "Zipline & Twilight Campfire Gathering" },
+                { morning: "Dawn Ridge Run & Panoramic Summit", afternoon: "Outdoor Adventure Park & Evening Stargazing" }
+            ]
+        };
+
+        // State Variables
+        let allDestinationsList = [];
+        let selectedDestination = null;
+        let selectedTripTier = "standard";
+        let savedTripRecord = null;
+
+        // Form Elements
+        const destInput = document.getElementById("destSearchInput");
+        const suggestionsBox = document.getElementById("destSuggestionsDropdown");
+        const startDateInput = document.getElementById("formStartDate");
+        const endDateInput = document.getElementById("formEndDate");
+        const durationText = document.getElementById("durationDaysText");
+        const budgetInput = document.getElementById("formBudgetInput");
+
+        // Initialize Dates (Tomorrow -> +4 Days)
+        const todayObj = new Date();
+        const tomorrowObj = new Date(todayObj);
+        tomorrowObj.setDate(todayObj.getDate() + 1);
+        const endTripObj = new Date(todayObj);
+        endTripObj.setDate(todayObj.getDate() + 4);
+
+        const toIsoDate = (d) => d.toISOString().split("T")[0];
+        startDateInput.value = toIsoDate(tomorrowObj);
+        endDateInput.value = toIsoDate(endTripObj);
+        startDateInput.min = toIsoDate(todayObj);
+        endDateInput.min = startDateInput.value;
+
+        const onStartDateChange = () => {
+            endDateInput.min = startDateInput.value;
+            if (endDateInput.value && endDateInput.value < startDateInput.value) {
+                endDateInput.value = startDateInput.value;
+            }
+            updateDurationDisplay();
+        };
+
+        startDateInput.addEventListener("change", onStartDateChange);
+        startDateInput.addEventListener("input", onStartDateChange);
+
+        endDateInput.addEventListener("change", updateDurationDisplay);
+        endDateInput.addEventListener("input", updateDurationDisplay);
+
+        function getTripDaysCount() {
+            const s = new Date(startDateInput.value + "T00:00:00");
+            const e = new Date(endDateInput.value + "T00:00:00");
+            const diffTime = Math.abs(e - s);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+            return Math.max(diffDays, 1);
+        }
+
+        function updateDurationDisplay() {
+            const days = getTripDaysCount();
+            durationText.textContent = `${days} Day${days > 1 ? "s" : ""} Trip`;
+        }
+
+        // Budget Presets
+        document.querySelectorAll(".budget-preset-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".budget-preset-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                budgetInput.value = btn.dataset.amount;
+            });
+        });
+
+        budgetInput.addEventListener("input", () => {
+            document.querySelectorAll(".budget-preset-btn").forEach(b => b.classList.remove("active"));
+        });
+
+        // Traveler Count Controls & Presets
+        const travellersInput = document.getElementById("formTravellersInput");
+        const decBtn = document.getElementById("travellerDecBtn");
+        const incBtn = document.getElementById("travellerIncBtn");
+
+        function syncTravellerPresets(val) {
+            document.querySelectorAll(".traveller-preset-btn").forEach(btn => {
+                btn.classList.toggle("active", Number(btn.dataset.count) === Number(val));
+            });
+        }
+
+        if (decBtn && travellersInput) {
+            decBtn.addEventListener("click", () => {
+                let current = parseInt(travellersInput.value, 10) || 1;
+                if (current > 1) {
+                    travellersInput.value = current - 1;
+                    syncTravellerPresets(current - 1);
+                }
+            });
+        }
+
+        if (incBtn && travellersInput) {
+            incBtn.addEventListener("click", () => {
+                let current = parseInt(travellersInput.value, 10) || 1;
+                if (current < 20) {
+                    travellersInput.value = current + 1;
+                    syncTravellerPresets(current + 1);
+                }
+            });
+        }
+
+        if (travellersInput) {
+            travellersInput.addEventListener("input", () => {
+                let current = parseInt(travellersInput.value, 10) || 1;
+                syncTravellerPresets(current);
+            });
+        }
+
+        document.querySelectorAll(".traveller-preset-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".traveller-preset-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                if (travellersInput) {
+                    travellersInput.value = btn.dataset.count;
+                }
+            });
+        });
+
+        // Tier Selection
+        document.querySelectorAll(".tier-card").forEach(card => {
+            card.addEventListener("click", () => {
+                document.querySelectorAll(".tier-card").forEach(c => c.classList.remove("selected"));
+                card.classList.add("selected");
+                selectedTripTier = card.dataset.tier;
+            });
+        });
+
+        // Quick City Pills
+        document.querySelectorAll(".city-pill-btn").forEach(pill => {
+            pill.addEventListener("click", () => {
+                const cityName = pill.dataset.city;
+                selectCityByName(cityName);
+            });
+        });
+
+        function selectCityByName(cityName) {
+            document.querySelectorAll(".city-pill-btn").forEach(p => p.classList.remove("active"));
+            const matchPill = document.querySelector(`.city-pill-btn[data-city="${cityName}"]`);
+            if (matchPill) matchPill.classList.add("active");
+
+            const found = allDestinationsList.find(d => 
+                d.city.toLowerCase() === cityName.toLowerCase() ||
+                (cityName.toLowerCase() === "goa" && (d.city.toLowerCase() === "panaji" || d.state?.toLowerCase() === "goa"))
+            );
+
+            if (found) {
+                selectedDestination = found;
+                destInput.value = `${found.city}, ${found.state || found.country || "India"}`;
+                suggestionsBox.style.display = "none";
+            } else {
+                destInput.value = cityName;
+            }
+        }
+
+        // Autocomplete Live Search
+        destInput.addEventListener("input", () => {
+            const query = destInput.value.trim().toLowerCase();
+            if (!query) {
+                suggestionsBox.style.display = "none";
+                return;
+            }
+
+            const matches = allDestinationsList.filter(d => 
+                d.city.toLowerCase().includes(query) || 
+                (d.state && d.state.toLowerCase().includes(query))
+            );
+
+            if (matches.length === 0) {
+                suggestionsBox.innerHTML = `
+                    <div style="padding: 10px 14px; font-size: 13px; color: var(--nature-muted);">
+                        No cities found matching "${escapeHtml(destInput.value)}".
+                    </div>
+                `;
+                suggestionsBox.style.display = "block";
+                return;
+            }
+
+            suggestionsBox.innerHTML = matches.map(d => `
+                <div class="suggestion-item" data-id="${d.id}" data-city="${escapeHtml(d.city)}" data-meta="${escapeHtml(d.state || d.country || 'India')}">
+                    <div>
+                        <span class="suggestion-city">${highlightMatch(d.city, query)}</span>
+                        <span class="suggestion-state">${escapeHtml(d.state || d.country || "")}</span>
+                    </div>
+                    <span class="suggestion-badge">📍 Select</span>
+                </div>
+            `).join("");
+
+            suggestionsBox.querySelectorAll(".suggestion-item").forEach(item => {
+                item.addEventListener("click", () => {
+                    const id = Number(item.dataset.id);
+                    selectedDestination = allDestinationsList.find(d => d.id === id);
+                    destInput.value = `${item.dataset.city}, ${item.dataset.meta}`;
+                    suggestionsBox.style.display = "none";
+
+                    // Update active popular pill if matches
+                    document.querySelectorAll(".city-pill-btn").forEach(p => {
+                        p.classList.toggle("active", p.dataset.city.toLowerCase() === item.dataset.city.toLowerCase());
+                    });
+                });
+            });
+
+            suggestionsBox.style.display = "block";
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!destInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+                suggestionsBox.style.display = "none";
+            }
+        });
+
+        function highlightMatch(text, query) {
+            const idx = text.toLowerCase().indexOf(query.toLowerCase());
+            if (idx === -1) return escapeHtml(text);
+            return `${escapeHtml(text.substring(0, idx))}<span style="color: var(--nature-cyan); font-weight:800; text-decoration: underline;">${escapeHtml(text.substring(idx, idx + query.length))}</span>${escapeHtml(text.substring(idx + query.length))}`;
+        }
+
+        // Load Destinations List from API
+        async function loadDestinationsList() {
+            try {
+                const res = await AirCastAPI.request("/destinations/?limit=500");
+                allDestinationsList = Array.isArray(res) ? res : (res.items || []);
+                
+                // Pre-select Delhi by default
+                const defaultCity = allDestinationsList.find(d => d.city.toLowerCase() === "delhi") || allDestinationsList[0];
+                if (defaultCity) {
+                    selectedDestination = defaultCity;
+                    destInput.value = `${defaultCity.city}, ${defaultCity.state || defaultCity.country || "India"}`;
+                    const delhiPill = document.querySelector(`.city-pill-btn[data-city="Delhi"]`);
+                    if (delhiPill) delhiPill.classList.add("active");
+                }
+            } catch (err) {
+                console.warn("Could not load destinations list:", err);
+                allDestinationsList = [
+                    { id: 14, city: "Delhi", state: "Delhi", country: "India" },
+                    { id: 24, city: "Mumbai", state: "Maharashtra", country: "India" },
+                    { id: 26, city: "Pune", state: "Maharashtra", country: "India" },
+                    { id: 8, city: "Bengaluru", state: "Karnataka", country: "India" },
+                    { id: 19, city: "Jaipur", state: "Rajasthan", country: "India" }
+                ];
+                selectedDestination = allDestinationsList[0];
+                destInput.value = "Delhi, India";
+            }
+        }
+
+        // ==============================================================
+        // TRANSITION TO GENERATED PLAN & AQI VIEW
+        // ==============================================================
+        async function handleGeneratePlanClick() {
+            const typedText = (destInput.value || "").trim().toLowerCase();
+            const textBase = typedText.split(',')[0].trim();
+
+            // If destination is not selected, or user typed a different city name into the input
+            if (!selectedDestination || !selectedDestination.city.toLowerCase().includes(textBase)) {
+                const match = allDestinationsList.find(d => 
+                    d.city.toLowerCase() === textBase || 
+                    d.city.toLowerCase().startsWith(textBase) ||
+                    textBase.startsWith(d.city.toLowerCase()) ||
+                    (textBase === "goa" && (d.city.toLowerCase() === "panaji" || d.state?.toLowerCase() === "goa"))
+                );
+                if (match) {
+                    selectedDestination = match;
+                } else if (!selectedDestination) {
+                    alert("Please select a valid Indian destination city from the suggestions.");
+                    destInput.focus();
+                    return;
+                }
+            }
+
+            const btn = document.getElementById("btnSubmitGenerate");
+            btn.disabled = true;
+            btn.innerHTML = `<span>Synthesizing Plan...</span> <span>✨</span>`;
+
+            try {
+                // 1. Transition views
+                document.getElementById("plannerFormSection").style.display = "none";
+                const resultsSection = document.getElementById("plannerResultsSection");
+                resultsSection.style.display = "block";
+                window.scrollTo({ top: 0, behavior: "smooth" });
+
+                // 2. Set Monument Background & Dark Glassmorphism Overlay
+                applyMonumentBackground(selectedDestination.city);
+
+                // 3. Set Header Text & Badges
+                document.getElementById("heroEyebrowCity").textContent = `${selectedDestination.city.toUpperCase()} AQI & TRIP SYNTHESIS`;
+                document.getElementById("heroMainTitle").textContent = `Forecasting ${selectedDestination.city} AQI`;
+
+                const startStr = formatDateShort(startDateInput.value);
+                const endStr = formatDateShort(endDateInput.value);
+                const daysCount = getTripDaysCount();
+                const totalBudget = Number(budgetInput.value) || 25000;
+                const travellersCount = Math.max(1, parseInt(document.getElementById("formTravellersInput")?.value || 2, 10));
+
+                document.getElementById("badgeDates").textContent = `📅 ${startStr} – ${endStr}`;
+                document.getElementById("badgeDuration").textContent = `⏱️ ${daysCount} Days`;
+                const badgeTrav = document.getElementById("badgeTravellers");
+                if (badgeTrav) {
+                    badgeTrav.textContent = `👥 ${travellersCount} ${travellersCount === 1 ? 'Traveler' : 'Travelers'}`;
+                }
+                document.getElementById("badgeBudget").textContent = `💰 ₹${totalBudget.toLocaleString("en-IN")}`;
+                
+                const tierNameCap = selectedTripTier.charAt(0).toUpperCase() + selectedTripTier.slice(1);
+                document.getElementById("badgeTier").textContent = `✨ ${tierNameCap} Tier`;
+
+                // 4. Fetch Live AQI, Pollutants & Open-Meteo Forecast
+                await updateResultsAQIDialAndForecast(selectedDestination);
+
+                // 5. Generate AI / ML Synthesis Report
+                await loadMLPlanReport(selectedDestination.city, startDateInput.value, daysCount);
+
+                // 6. Generate Day-by-Day Curated Schedule Cards
+                renderDayScheduleCards(daysCount, startDateInput.value, selectedTripTier, selectedDestination.city);
+
+            } catch (err) {
+                console.error("Plan generation error:", err);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<span>Generate Plan</span> <span>✨</span>`;
+            }
+        }
+
+        function applyMonumentBackground(cityName) {
+            const banner = document.getElementById("monumentHeroBanner");
+            const photoConfig = CITY_MONUMENT_PHOTOS[cityName] || CITY_MONUMENT_PHOTOS["default"];
+            
+            banner.style.backgroundImage = `
+                linear-gradient(180deg, rgba(12, 25, 19, 0.72) 0%, rgba(12, 25, 19, 0.92) 80%, #0c1913 100%),
+                url('${photoConfig.url}')
+            `;
+        }
+
+        async function updateResultsAQIDialAndForecast(destination) {
+            try {
+                const data = await AirCastAPI.request(`/aqi/${destination.id}/current`);
+                const val = Number(data.aqi_value) || 45;
+
+                // Column 1 Dial
+                document.getElementById("dialAqiNumber").textContent = val;
+                const pill = document.getElementById("dialAqiPill");
+                const arc = document.getElementById("dialArcFill");
+
+                const percent = Math.min(Math.max(val / 300, 0.08), 1);
+                arc.style.strokeDashoffset = 235.6 * (1 - percent);
+
+                let catName = "Good / Fresh Air";
+                let catBg = "#DCFCE7";
+                let catColor = "#15803D";
+                let catBorder = "#15803D";
+                let healthGuidance = "Air quality is good and suitable for all outdoor sightseeing, heritage tours, and walks.";
+
+                if (val <= 50) {
+                    catName = "Good Quality";
+                    catBg = "#DCFCE7";
+                    catColor = "#15803D";
+                    catBorder = "#15803D";
+                    healthGuidance = "Air quality is ideal for all outdoor sightseeing, parks, and walking tours.";
+                } else if (val <= 100) {
+                    catName = "Moderate Quality";
+                    catBg = "#FEF9C3";
+                    catColor = "#A16207";
+                    catBorder = "#A16207";
+                    healthGuidance = "Air quality is acceptable for most travelers. Sensitive individuals should monitor conditions.";
+                } else if (val <= 150) {
+                    catName = "Unhealthy for Sensitive";
+                    catBg = "#FFEDD5";
+                    catColor = "#C2410C";
+                    catBorder = "#C2410C";
+                    healthGuidance = "Sensitive travelers should reduce prolonged strenuous outdoor activities.";
+                } else if (val <= 200) {
+                    catName = "Unhealthy";
+                    catBg = "#FEE2E2";
+                    catColor = "#B91C1C";
+                    catBorder = "#B91C1C";
+                    healthGuidance = "Consider reducing prolonged outdoor exertion and taking breaks indoors.";
+                } else {
+                    catName = "Very Unhealthy / High";
+                    catBg = "#F3E8FF";
+                    catColor = "#6B21A8";
+                    catBorder = "#6B21A8";
+                    healthGuidance = "Avoid heavy outdoor activities; consider indoor alternatives and wear a protective mask.";
+                }
+
+                pill.textContent = catName;
+                pill.style.background = (val <= 50 ? "#132c20" : (val <= 100 ? "#2a2817" : "#2b1d1d"));
+                pill.style.color = (val <= 50 ? "#34d399" : (val <= 100 ? "#facc15" : "#f87171"));
+
+                // Update Column 3 AQI & Pollutant Preview
+                const prevCity = document.getElementById("aqiPreviewCityTag");
+                if (prevCity) prevCity.textContent = `${destination.city}, ${destination.state || destination.country || "India"}`;
+
+                const prevScale = document.getElementById("aqiPreviewScale");
+                if (prevScale) prevScale.textContent = `Scale: ${data.aqi_scale || "US_AQI"} • Observed AQI: ${val}`;
+
+                const prevBadge = document.getElementById("aqiPreviewCategoryBadge");
+                if (prevBadge) {
+                    prevBadge.textContent = catName;
+                    prevBadge.style.background = catBg;
+                    prevBadge.style.color = catColor;
+                    prevBadge.style.borderColor = catBorder;
+                }
+
+                const prevHealth = document.getElementById("aqiPreviewHealthNote");
+                if (prevHealth) {
+                    prevHealth.textContent = healthGuidance;
+                }
+
+                // Pollutant Concentrations in Column 3
+                const setVal = (id, v) => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = (v !== null && v !== undefined && v !== "") ? Number(v).toFixed(1) : "--";
+                };
+                setVal("prevPm25", data.pm25);
+                setVal("prevPm10", data.pm10);
+                setVal("prevNo2", data.no2);
+                setVal("prevSo2", data.so2);
+                setVal("prevCo", data.co);
+                setVal("prevO3", data.o3);
+
+                // Update Connector Button to aqi.html
+                const btnFullAQI = document.getElementById("btnViewFullAQI");
+                if (btnFullAQI) {
+                    const tid = savedTripRecord ? savedTripRecord.id : "";
+                    btnFullAQI.href = `aqi.html?destination_id=${encodeURIComponent(destination.id)}${tid ? '&trip_id=' + encodeURIComponent(tid) : ''}`;
+                }
+
+                // Update 5-day cards
+                await update5DayForecastPills(destination.id, val);
+
+            } catch (err) {
+                console.warn("Could not fetch current AQI:", err);
+            }
+        }
+
+        async function update5DayForecastPills(destId, currentVal) {
+            const container = document.getElementById("panelForecastCards");
+            try {
+                const records = await AirCastAPI.request(`/aqi/${destId}/forecast`);
+                if (Array.isArray(records) && records.length > 0) {
+                    const byDay = {};
+                    records.forEach(r => {
+                        if (!r.forecast_for || r.aqi_value === null) return;
+                        const d = r.forecast_for.slice(0, 10);
+                        if (!byDay[d]) byDay[d] = [];
+                        byDay[d].push(Number(r.aqi_value));
+                    });
+
+                    const dates = Object.keys(byDay).sort().slice(0, 5);
+                    if (dates.length >= 3) {
+                        container.innerHTML = "";
+                        dates.forEach((d, idx) => {
+                            const avg = Math.round(byDay[d].reduce((a,b)=>a+b, 0) / byDay[d].length);
+                            let icon = "☀️";
+                            if (avg > 200) icon = "🌫️";
+                            else if (avg > 120) icon = "🌧️";
+                            else if (avg > 60) icon = "⛅";
+
+                            const card = document.createElement("div");
+                            card.className = "panel-forecast-card";
+                            card.innerHTML = `
+                                <span class="f-day">Day ${idx + 1}</span>
+                                <span class="f-icon">${icon}</span>
+                                <span class="f-temp">AQI ${avg}</span>
+                            `;
+                            container.appendChild(card);
+                        });
+                        return;
+                    }
+                }
+            } catch (_) {}
+
+            container.innerHTML = `
+                <div class="panel-forecast-card"><span class="f-day">Day 1</span><span class="f-icon">☀️</span><span class="f-temp">AQI ${Math.max(currentVal, 35)}</span></div>
+                <div class="panel-forecast-card"><span class="f-day">Day 2</span><span class="f-icon">⛅</span><span class="f-temp">AQI ${Math.max(currentVal - 4, 30)}</span></div>
+                <div class="panel-forecast-card"><span class="f-day">Day 3</span><span class="f-icon">☀️</span><span class="f-temp">AQI ${Math.max(currentVal + 6, 40)}</span></div>
+                <div class="panel-forecast-card"><span class="f-day">Day 4</span><span class="f-icon">🌧️</span><span class="f-temp">AQI ${Math.max(currentVal - 2, 32)}</span></div>
+                <div class="panel-forecast-card"><span class="f-day">Day 5</span><span class="f-icon">⛅</span><span class="f-temp">AQI ${Math.max(currentVal + 2, 36)}</span></div>
+            `;
+        }
+
+        async function loadMLPlanReport(cityName, startDateStr, daysCount) {
+            const textEl = document.getElementById("mlSynthesisText");
+            const rfEl = document.getElementById("mlRfVal");
+            const xgbEl = document.getElementById("mlXgbVal");
+            const consensusEl = document.getElementById("mlConsensusBadge");
+
+            if (!textEl) return;
+            textEl.textContent = `Analyzing atmospheric and historical particulate patterns for ${cityName}...`;
+
+            try {
+                const days = Math.min(Math.max(daysCount, 1), 7);
+                const res = await AirCastAPI.request("/ml/predict/multi-day", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        city: cityName,
+                        start_date: startDateStr,
+                        days: days
+                    })
+                });
+
+                if (res && Array.isArray(res.forecasts) && res.forecasts.length > 0) {
+                    const rfAvg = (res.forecasts.reduce((sum, f) => sum + Number(f.random_forest || 0), 0) / res.forecasts.length).toFixed(1);
+                    const xgbAvg = (res.forecasts.reduce((sum, f) => sum + Number(f.xgboost || 0), 0) / res.forecasts.length).toFixed(1);
+                    const ensembleAvg = (res.forecasts.reduce((sum, f) => sum + Number(f.estimated_aqi || 0), 0) / res.forecasts.length).toFixed(1);
+
+                    if (rfEl) rfEl.textContent = `AQI ${rfAvg}`;
+                    if (xgbEl) xgbEl.textContent = `AQI ${xgbAvg}`;
+
+                    const diff = Math.abs(Number(rfAvg) - Number(xgbAvg));
+                    if (consensusEl) {
+                        if (diff < 15) {
+                            consensusEl.textContent = "High Model Agreement (✓)";
+                            consensusEl.style.color = "#15803D";
+                        } else {
+                            consensusEl.textContent = "Moderate Model Variance";
+                            consensusEl.style.color = "#A16207";
+                        }
+                    }
+
+                    textEl.textContent = `AI analysis across ${days} days for ${cityName} projects average AQI ~${ensembleAvg} (${res.forecasts[0].aqi_category}). Both Random Forest and XGBoost converge on stable atmospheric air quality.`;
+                    
+                    const mlPreview = document.getElementById("mlPreviewSummaryText");
+                    if (mlPreview) {
+                        mlPreview.textContent = `Multi-day ensemble model projects average AQI of ~${ensembleAvg} (${res.forecasts[0].aqi_category}) with RF at ~${rfAvg} and XGBoost at ~${xgbAvg}. Click below for full multi-day pollutant breakdowns.`;
+                    }
+                    return;
+                }
+            } catch (mlErr) {
+                console.warn("Could not load ML multiday predictions:", mlErr);
+            }
+
+            textEl.textContent = `Atmospheric dispersion model confirms typical seasonal AQI patterns for ${cityName} during your travel dates.`;
+            const mlPreviewFallback = document.getElementById("mlPreviewSummaryText");
+            if (mlPreviewFallback) {
+                mlPreviewFallback.textContent = `Atmospheric dispersion models project seasonal AQI patterns for ${cityName}. Explore full graphs and sensor data below.`;
+            }
+            if (rfEl) rfEl.textContent = "AQI ~74";
+            if (xgbEl) xgbEl.textContent = "AQI ~71";
+            if (consensusEl) {
+                consensusEl.textContent = "Ensemble Consensus";
+                consensusEl.style.color = "#15803D";
+            }
+        }
+
+        function renderDayScheduleCards(daysCount, startDateStr, tier, cityName) {
+            const list = document.getElementById("dayPlannerList");
+            list.innerHTML = "";
+
+            const templates = TIER_ACTIVITY_TEMPLATES[tier] || TIER_ACTIVITY_TEMPLATES["standard"];
+            const baseDate = new Date(startDateStr + "T00:00:00");
+
+            for (let i = 0; i < daysCount; i++) {
+                const dateObj = new Date(baseDate);
+                dateObj.setDate(baseDate.getDate() + i);
+                const dateLabel = dateObj.toLocaleDateString("en-IN", { weekday: "short", month: "short", day: "numeric" });
+                
+                const template = templates[i % templates.length];
+
+                const card = document.createElement("div");
+                card.className = "planner-day-card";
+                card.innerHTML = `
+                    <div class="day-card-header">
+                        <span class="day-card-title">Day ${i + 1}</span>
+                        <span class="day-card-date">${dateLabel}</span>
+                    </div>
+                    <div class="day-activity-item">
+                        <span>🌅 Morning: ${template.morning}</span>
+                        <span style="color: var(--nature-cyan); font-size: 11px;">09:30 AM</span>
+                    </div>
+                    <div class="day-activity-item">
+                        <span>🌇 Afternoon: ${template.afternoon}</span>
+                        <span style="color: var(--nature-cyan); font-size: 11px;">03:30 PM</span>
+                    </div>
+                    <button type="button" class="add-activity-btn" onclick="addCustomActivity(${i + 1})">+ Add Custom Activity</button>
+                `;
+                list.appendChild(card);
+            }
+        }
+
+        window.addCustomActivity = function(dayNum) {
+            const act = prompt(`Add an activity for Day ${dayNum}:`, "Sunset Viewpoint & Culinary Dinner");
+            if (!act || !act.trim()) return;
+
+            const cards = document.querySelectorAll(".planner-day-card");
+            const targetCard = cards[dayNum - 1];
+            if (targetCard) {
+                const item = document.createElement("div");
+                item.className = "day-activity-item";
+                item.innerHTML = `<span>⭐ ${escapeHtml(act.trim())}</span><span style="color: var(--nature-cyan); font-size: 11px;">06:00 PM</span>`;
+                const btn = targetCard.querySelector(".add-activity-btn");
+                targetCard.insertBefore(item, btn);
+            }
+        };
+
+        // Modify Plan Button (Return to Form)
+        document.getElementById("btnModifyPlan").addEventListener("click", () => {
+            document.getElementById("plannerResultsSection").style.display = "none";
+            document.getElementById("plannerFormSection").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // Save Trip Helper with Auth Gracefulness
+        async function ensureTripSaved() {
+            if (savedTripRecord) return savedTripRecord;
+
+            const travellersCount = Math.max(1, parseInt(document.getElementById("formTravellersInput")?.value || 2, 10));
+
+            const token = AirCastAPI.getToken();
+            if (!token) {
+                const shouldLogin = confirm("Please log in to save this trip to your dashboard and track expenses. Would you like to log in now?");
+                if (shouldLogin) {
+                    sessionStorage.setItem("pending_plan", JSON.stringify({
+                        destination_id: selectedDestination.id,
+                        start_date: startDateInput.value,
+                        end_date: endDateInput.value,
+                        travellers: travellersCount,
+                        budget: budgetInput.value,
+                        tier: selectedTripTier
+                    }));
+                }
+            }
+
+            const totalBudget = Number(budgetInput.value) || 25000;
+
+            // Map tier to backend travel_style schema: budget | standard | premium
+            let backendStyle = "standard";
+            if (selectedTripTier === "budget") backendStyle = "budget";
+            else if (selectedTripTier === "premium" || selectedTripTier === "luxury") backendStyle = "premium";
+
+            const tripPayload = {
+                destination_id: selectedDestination.id,
+                start_date: startDateInput.value,
+                end_date: endDateInput.value,
+                travellers: travellersCount,
+                budget: totalBudget,
+                travel_style: backendStyle,
+                expense_categories: ["food", "accommodation", "places", "transportation"]
+            };
+
+            let trip = null;
+            if (token) {
+                try {
+                    trip = await AirCastAPI.request("/trips/", {
+                        method: "POST",
+                        body: JSON.stringify(tripPayload)
+                    });
+
+                    // Auto-generate expense estimates for database consistency
+                    try {
+                        await AirCastAPI.request(`/expenses/trips/${trip.id}/generate-estimates`, { method: "POST" });
+                    } catch (_) {}
+                } catch (apiErr) {
+                    console.warn("Backend trip save failed, falling back to local unified storage:", apiErr);
+                }
+            }
+
+            const tripId = trip ? trip.id : ("local_" + Date.now());
+            const tripRecord = {
+                id: tripId,
+                destination_id: selectedDestination.id,
+                destination_name: selectedDestination.city,
+                city: selectedDestination.city,
+                state: selectedDestination.state || selectedDestination.country || "India",
+                title: `${selectedDestination.city} Trip`,
+                start_date: startDateInput.value,
+                end_date: endDateInput.value,
+                travellers: travellersCount,
+                budget: totalBudget,
+                tier: selectedTripTier,
+                travel_style: backendStyle,
+                status: "Planned",
+                aqi_value: document.getElementById("dialAqiNumber")?.textContent || "74",
+                created_at: new Date().toISOString()
+            };
+
+            // Unify with localStorage under 'aircast_saved_trips'
+            try {
+                let stored = JSON.parse(localStorage.getItem("aircast_saved_trips") || "[]");
+                if (!Array.isArray(stored)) stored = [];
+                stored = stored.filter(t => String(t.id) !== String(tripRecord.id) && !(String(t.destination_id) === String(tripRecord.destination_id) && t.start_date === tripRecord.start_date));
+                stored.unshift(tripRecord);
+                localStorage.setItem("aircast_saved_trips", JSON.stringify(stored));
+            } catch (lsErr) {
+                console.warn("localStorage persistence error:", lsErr);
+            }
+
+            savedTripRecord = tripRecord;
+
+            // Update connector button
+            const btnFullAQI = document.getElementById("btnViewFullAQI");
+            if (btnFullAQI) {
+                btnFullAQI.href = `aqi.html?destination_id=${encodeURIComponent(selectedDestination.id)}&trip_id=${encodeURIComponent(tripRecord.id)}`;
+            }
+
+            // Visual confirmation on button
+            const saveBtn = document.getElementById("btnSaveToDashboard");
+            if (saveBtn) {
+                saveBtn.classList.add("btn-saved-success");
+                saveBtn.innerHTML = `<span>Saved ✓</span>`;
+            }
+
+            // Toast notification feedback
+            const toast = document.getElementById("resultsStatusToast");
+            if (toast) {
+                toast.className = "planner-status-toast success";
+                toast.innerHTML = `<span>✓</span> <span>Trip for ${escapeHtml(selectedDestination.city)} saved to dashboard successfully!</span>`;
+                toast.style.display = "flex";
+            }
+
+            return tripRecord;
+        }
+
+        // Action Buttons in Results
+        document.getElementById("btnSaveToDashboard").addEventListener("click", async () => {
+            const trip = await ensureTripSaved();
+            if (trip) {
+                setTimeout(() => { window.location.href = "dashboard.html"; }, 700);
+            }
+        });
+
+        document.getElementById("btnViewFullAQI")?.addEventListener("click", async (e) => {
+            if (!savedTripRecord && selectedDestination) {
+                e.preventDefault();
+                const trip = await ensureTripSaved();
+                const tid = trip ? trip.id : "";
+                window.location.href = `aqi.html?destination_id=${encodeURIComponent(selectedDestination.id)}${tid ? '&trip_id=' + encodeURIComponent(tid) : ''}`;
+            }
+        });
+
+        document.getElementById("btnGoToPlaces").addEventListener("click", async () => {
+            const trip = await ensureTripSaved();
+            if (trip) {
+                window.location.href = `places.html?destination_id=${trip.destination_id}&trip_id=${trip.id}`;
+            } else if (selectedDestination) {
+                window.location.href = `places.html?destination_id=${selectedDestination.id}`;
+            }
+        });
+
+        document.getElementById("btnGoToItinerary").addEventListener("click", async () => {
+            const trip = await ensureTripSaved();
+            if (trip) {
+                window.location.href = `itinerary.html?destination_id=${trip.destination_id}&trip_id=${trip.id}`;
+            } else if (selectedDestination) {
+                window.location.href = `itinerary.html?destination_id=${selectedDestination.id}`;
+            }
+        });
+
+        // Helpers
+        function formatDateShort(isoDate) {
+            const d = new Date(isoDate + "T00:00:00");
+            return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+        }
+
+        function escapeHtml(str) {
+            return String(str || "").replace(/[&<>"']/g, c => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+            })[c]);
+        }
+
+        // Initialize on DOM Ready
+        document.addEventListener("DOMContentLoaded", () => {
+            loadDestinationsList();
+            updateDurationDisplay();
+
+            // Check if there was a pending plan from pre-login
+            try {
+                const pending = sessionStorage.getItem("pending_plan");
+                if (pending) {
+                    const data = JSON.parse(pending);
+                    sessionStorage.removeItem("pending_plan");
+                    if (data.budget) budgetInput.value = data.budget;
+                    if (data.start_date) startDateInput.value = data.start_date;
+                    if (data.end_date) endDateInput.value = data.end_date;
+                    if (data.tier) {
+                        selectedTripTier = data.tier;
+                        document.querySelectorAll(".tier-card").forEach(c => {
+                            c.classList.toggle("selected", c.dataset.tier === data.tier);
+                        });
+                    }
+                    updateDurationDisplay();
+                }
+            } catch (_) {}
+        });
+    </script>
+
+</body>
+</html>

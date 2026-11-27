@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Places to Visit | AirCast</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background-color: var(--surface-bg) !important;
+            color: var(--text-primary) !important;
+            font-family: 'DM Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .places-page {
+            min-height: 100vh;
+            padding: 40px 7% 70px;
+            background: var(--surface-bg);
+        }
+
+        .places-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .places-heading {
+            margin-bottom: 24px;
+        }
+
+        .places-heading h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin: 8px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .muted { color: var(--text-muted); }
+
+        /* Thoughtful Banner */
+        .places-banner {
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            color: #166534;
+            margin-bottom: 28px;
+            font-size: 13.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .places-banner strong {
+            color: #15803D;
+        }
+
+        /* 3-Column Card Grid */
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .place-card {
+            overflow: hidden;
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+        }
+
+        .place-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Top Category Icon Area */
+        .place-image {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface-bg);
+            font-size: 54px;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .place-card:hover .place-image {
+            background: #F0F9FF;
+        }
+
+        .place-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        /* Category Tag Pill */
+        .place-tag {
+            align-self: flex-start;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #F0F9FF;
+            color: var(--primary-cta);
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            border: 1px solid #BAE6FD;
+            text-transform: capitalize;
+        }
+
+        .place-content h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin: 0 0 10px 0;
+            letter-spacing: -0.3px;
+        }
+
+        .place-content p {
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .place-details {
+            display: grid;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        .place-detail-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .place-detail-row strong {
+            color: var(--primary-cta) !important;
+            font-weight: 700;
+        }
+
+        .places-footer {
+            margin-top: 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-back-aqi {
+            background: #FFFFFF !important;
+            border: 1.5px solid var(--border-color) !important;
+            color: var(--text-primary) !important;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-back-aqi:hover {
+            background: var(--surface-subtle) !important;
+            border-color: var(--primary-cta) !important;
+            color: var(--primary-cta) !important;
+        }
+
+        .btn-continue-itinerary {
+            background: var(--primary-cta) !important;
+            color: #FFFFFF !important;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-continue-itinerary:hover {
+            background: var(--primary-cta-hover) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.45);
+        }
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.55);
+        }
+
+        .status-message {
+            background: #132c20;
+            border: 1px solid #1f4533;
+            color: #a7f3d0;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media (max-width: 850px) {
+            .places-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 580px) {
+            .places-grid { grid-template-columns: 1fr; }
+            .places-heading h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar modern-navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+        </span>
+        <span class="logo-text"><span class="logo-air">Air</span><span class="logo-cast">Cast</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html" class="nav-item">Discover</a>
+        <a href="dashboard.html" class="nav-item">My Trips</a>
+        <a href="aqi.html" class="nav-item">Air Insights</a>
+        <a href="planner.html" class="nav-item">Planner</a>
+    </nav>
+    <div class="nav-actions"></div>
+</header>
+
+<main class="places-page">
+    <div class="places-container">
+
+        <div class="places-heading">
+            <h1 id="destinationName">Explore attractions in your destination</h1>
+        </div>
+
+        <div class="places-banner">
+            <span>🌿</span>
+            <span><strong>Travel thoughtfully.</strong> Explore attractions and check their suggested visiting times. Entry fees are displayed when available.</span>
+        </div>
+
+        <div id="statusMessage" class="status-message">
+            Loading places...
+        </div>
+
+        <section class="places-grid" id="placesGrid"></section>
+
+        <div class="places-footer">
+            <a href="#" id="backToAqi" class="btn-back-aqi">← Back to AQI</a>
+            <a href="#" id="nextPage" class="btn-continue-itinerary">Continue →</a>
+        </div>
+
+        <p class="muted" style="font-size:12px; margin-top:24px;">
+            Place information is retrieved from the AirCast database.
+            Visiting times are suggestions and may vary with local conditions.
+        </p>
+
+    </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/navbar.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const params = new URLSearchParams(window.location.search);
+    const tripId = params.get("trip_id");
+    const destinationId = params.get("destination_id");
+
+    const grid = document.getElementById("placesGrid");
+    const status = document.getElementById("statusMessage");
+    const destinationName = document.getElementById("destinationName");
+
+    const query = `?trip_id=${encodeURIComponent(tripId || "")}&destination_id=${encodeURIComponent(destinationId || "")}`;
+
+    document.getElementById("backToAqi").href = `aqi.html${query}`;
+    // Leads directly to day-by-day Itinerary
+    document.getElementById("nextPage").href = `itinerary.html${query}`;
+
+    const categoryIcons = {
+        "Beach": "🏖️",
+        "Museum": "🏛️",
+        "Heritage": "🏰",
+        "Fort": "🏰",
+        "Palace": "👑",
+        "Memorial": "🏛️",
+        "Monument": "🗿",
+        "Religious": "📍",
+        "Temple": "📍",
+        "Viewpoint": "🌅",
+        "Nature": "🌳",
+        "Park": "🌲",
+        "Garden": "🌿",
+        "Lake": "⛵",
+        "Waterfall": "🌊",
+        "Waterfront": "⛵",
+        "Sports & Recreation": "🏏",
+        "Adventure & Outdoors": "🧗",
+        "Nearby Excursion": "🚗",
+        "Nearby attraction": "🚗",
+        "Nearby nature": "🌳",
+        "default": "📍"
+    };
+
+    function showError(message) {
+        status.textContent = message;
+        status.style.display = "block";
+    }
+
+    try {
+        if (!AirCastAPI.getToken()) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        await AirCastAPI.getCurrentUser();
+
+        if (!destinationId) {
+            showError("Destination information is missing. Please return to the trip planner.");
+            return;
+        }
+
+        const [destinations, places] = await Promise.all([
+            AirCastAPI.request("/destinations/?limit=500"),
+            AirCastAPI.request(`/places/?destination_id=${encodeURIComponent(destinationId)}&limit=100`)
+        ]);
+
+        const destination = destinations.find(
+            item => String(item.id) === String(destinationId)
+        );
+
+        if (destination) {
+            destinationName.textContent =
+                `Explore attractions in ${destination.city}, ${destination.state || ""} ${destination.country || "India"}`.trim();
+        } else {
+            destinationName.textContent = "Explore attractions at your destination.";
+        }
+
+        if (!places || places.length === 0) {
+            showError("No attractions are currently available for this destination.");
+            return;
+        }
+
+        status.style.display = "none";
+
+        places.forEach(place => {
+            const card = document.createElement("article");
+            card.className = "place-card";
+
+            const icon = categoryIcons[place.category] || categoryIcons.default;
+
+            const feeText = place.entry_fee !== null && place.entry_fee !== undefined
+                ? `${place.currency || "INR"} ${place.entry_fee}`
+                : "Not available";
+
+            const durationText = place.estimated_visit_hours
+                ? `${Number(place.estimated_visit_hours).toFixed(2)} hours`
+                : "Not available";
+
+            card.innerHTML = `
+                <div class="place-image">${icon}</div>
+                <div class="place-content">
+                    <span class="place-tag">${place.category || "Attraction"}</span>
+                    <h2>${place.name}</h2>
+                    <p>${place.description || "Explore this attraction during your journey."}</p>
+                    <div class="place-details">
+                        <div class="place-detail-row">
+                            <span>🕒 Best time:</span>
+                            <strong>${place.best_time_to_visit || "Morning"}</strong>
+                        </div>
+                        <div class="place-detail-row">
+                            <span>💰 Entry fee:</span>
+                            <strong>${feeText}</strong>
+                        </div>
+                        <div class="place-detail-row">
+                            <span>⏱️ Visit duration:</span>
+                            <strong>${durationText}</strong>
+                        </div>
+                        <div class="place-detail-row">
+                            <span>📍 Location:</span>
+                            <strong>${place.address || (place.city || "Destination Area")}</strong>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            grid.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Places loading error:", error);
+        showError(error.message || "Unable to load places. Please try again.");
+    }
+});
+</script>
+
+</body>
+</html>

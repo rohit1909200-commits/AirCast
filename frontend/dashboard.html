@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | AirCast</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background-color: var(--surface-bg) !important;
+            color: var(--text-primary) !important;
+            font-family: 'DM Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .dashboard {
+            max-width: 1150px;
+            margin: 45px auto 70px;
+            padding: 0 24px;
+        }
+
+        .dashboard-heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--primary-cta);
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .dashboard-heading h1 {
+            color: var(--brand-dark);
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.8px;
+        }
+
+        .dashboard-heading p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .dashboard-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-top h2 {
+            color: var(--brand-dark);
+            font-family: 'Manrope', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .trip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .trip-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.25s ease;
+        }
+
+        .trip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        .trip-card-badge-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .trip-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: var(--aqi-good-bg);
+            border: 1px solid var(--aqi-good-border);
+            color: var(--aqi-good-text);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--aqi-good-text);
+        }
+
+        .trip-days-badge {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--primary-cta);
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .trip-card-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin: 0 0 8px 0;
+            letter-spacing: -0.4px;
+        }
+
+        .trip-destination-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13.5px;
+            color: var(--primary-cta) !important;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .trip-card-details {
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .trip-detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .trip-detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+        }
+
+        .detail-label {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 12.5px;
+        }
+
+        .detail-value {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .trip-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .trip-open-btn {
+            flex: 1;
+            background: var(--primary-cta);
+            color: #FFFFFF !important;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+
+        .trip-open-btn:hover {
+            background: var(--primary-cta-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.45);
+        }
+
+        .delete-trip-button {
+            background: #FEF2F2;
+            border: 1px solid #FECDD3;
+            color: #B91C1C;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .delete-trip-button:hover {
+            background: #FEE2E2;
+            border-color: #FDA4AF;
+            color: #991B1B;
+        }
+
+        .delete-trip-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            color: #15803D;
+            font-weight: 600;
+            font-size: 13.5px;
+        }
+
+        .error-message {
+            background: #FEF2F2;
+            border-color: #FECDD3;
+            color: #B91C1C;
+        }
+
+        .welcome {
+            color: #34d399;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            background: #FFFFFF;
+            border: 2px dashed #CBD5E1;
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            margin-top: 25px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .empty-state h3 {
+            color: var(--brand-dark);
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 24px;
+            font-size: 14.5px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard { padding: 0 16px; margin: 30px auto; }
+            .trip-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar modern-navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+        </span>
+        <span class="logo-text"><span class="logo-air">Air</span><span class="logo-cast">Cast</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html" class="nav-item">Discover</a>
+        <a href="dashboard.html" class="nav-item active">My Trips</a>
+        <a href="aqi.html" class="nav-item">Air Insights</a>
+        <a href="planner.html" class="nav-item">Planner</a>
+    </nav>
+    <div class="nav-actions"></div>
+</header>
+
+<main class="dashboard">
+
+    <section class="dashboard-heading">
+        <h1>My travel dashboard.</h1>
+        <p>Manage your trips and keep your travel plans organized.</p>
+        <p class="welcome" id="welcomeMessage"></p>
+    </section>
+
+    <div id="pageMessage" class="message" role="status">
+        Loading your dashboard...
+    </div>
+
+    <div class="dashboard-top">
+        <h2>My Trips</h2>
+        <a href="planner.html" class="btn btn-primary">
+            + Plan a New Trip
+        </a>
+    </div>
+
+    <section id="tripGrid" class="trip-grid"></section>
+
+    <section id="emptyState" class="empty-state" hidden>
+        <h3>Ready for your next adventure?</h3>
+        <p>
+            You haven't created any trips yet. Plan a trip to explore
+            destination air quality, places and accommodation.
+        </p>
+        <a href="planner.html" class="btn btn-primary">
+            Start Planning
+        </a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 AirCast. Travel smarter. Breathe better.</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/navbar.js"></script>
+
+<script>
+    const pageMessage = document.getElementById("pageMessage");
+    const tripGrid = document.getElementById("tripGrid");
+    const emptyState = document.getElementById("emptyState");
+    const welcomeMessage = document.getElementById("welcomeMessage");
+
+    function showMessage(message, isError = false) {
+        pageMessage.textContent = message;
+        pageMessage.hidden = false;
+        pageMessage.classList.toggle("error-message", isError);
+    }
+
+    function formatDate(dateString) {
+        if (!dateString) return "Not available";
+
+        return new Date(dateString + "T00:00:00")
+            .toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            });
+    }
+
+    function formatBudget(budget) {
+        if (budget === null || budget === undefined) {
+            return "Not specified";
+        }
+
+        const amount = Number(budget);
+
+        if (!Number.isFinite(amount)) {
+            return budget;
+        }
+
+        return "₹" + amount.toLocaleString("en-IN", {
+            maximumFractionDigits: 2
+        });
+    }
+
+    function getDaysDiff(startStr, endStr) {
+        if (!startStr || !endStr) return 1;
+        const d1 = new Date(startStr + "T00:00:00");
+        const d2 = new Date(endStr + "T00:00:00");
+        const diff = Math.round((d2 - d1) / 86400000) + 1;
+        return diff > 0 ? diff : 1;
+    }
+
+    function escapeHtml(text) {
+        if (!text) return "";
+        return String(text)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    function createTripCard(trip, destinationMap) {
+        const card = document.createElement("article");
+        card.className = "trip-card";
+        card.dataset.tripId = trip.id;
+
+        const destinationName = destinationMap.get(Number(trip.destination_id)) || trip.city || trip.destination_name || "Destination";
+        const tripTitle = (trip.title && !trip.title.toLowerCase().startsWith("trip #"))
+            ? trip.title
+            : `${destinationName} Trip`;
+
+        const totalDays = getDaysDiff(trip.start_date, trip.end_date);
+        const statusText = trip.status || "Planned";
+
+        card.innerHTML = `
+            <div class="trip-card-badge-row">
+                <span class="trip-status-badge">
+                    <span class="badge-dot"></span> ${escapeHtml(statusText)}
+                </span>
+                <span class="trip-days-badge">${totalDays} Day${totalDays > 1 ? "s" : ""}</span>
+            </div>
+            <h3 class="trip-card-title">${escapeHtml(tripTitle)}</h3>
+            <p class="trip-destination-meta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>${escapeHtml(destinationName)}</span>
+            </p>
+            <div class="trip-card-details">
+                <div class="trip-detail-item">
+                    <span class="detail-label">Travel Dates</span>
+                    <span class="detail-value">📅 ${formatDate(trip.start_date)} – ${formatDate(trip.end_date)}</span>
+                </div>
+                <div class="trip-detail-row">
+                    <div class="trip-detail-item">
+                        <span class="detail-label">Travellers</span>
+                        <span class="detail-value">👥 ${trip.travellers}</span>
+                    </div>
+                    <div class="trip-detail-item">
+                        <span class="detail-label">Budget</span>
+                        <span class="detail-value">💰 ${formatBudget(trip.budget)}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="trip-actions">
+                <a href="aqi.html?destination_id=${encodeURIComponent(trip.destination_id)}&trip_id=${encodeURIComponent(trip.id)}" class="btn btn-primary btn-sm trip-open-btn">
+                    Open Trip &rarr;
+                </a>
+                <button type="button" class="btn btn-outline btn-sm delete-trip-button">
+                    Delete
+                </button>
+            </div>
+        `;
+
+        const deleteButton = card.querySelector(".delete-trip-button");
+        deleteButton.addEventListener("click", async () => {
+            const confirmed = window.confirm(
+                "Are you sure you want to delete your trip to " + destinationName + "?"
+            );
+
+            if (!confirmed) return;
+
+            deleteButton.disabled = true;
+            deleteButton.textContent = "Deleting...";
+
+            try {
+                // 1. Remove from localStorage
+                try {
+                    let stored = JSON.parse(localStorage.getItem("aircast_saved_trips") || "[]");
+                    stored = stored.filter(t => String(t.id) !== String(trip.id));
+                    localStorage.setItem("aircast_saved_trips", JSON.stringify(stored));
+                } catch (_) {}
+
+                // 2. Remove from backend if authenticated
+                if (AirCastAPI.getToken() && !String(trip.id).startsWith("local_")) {
+                    try {
+                        await AirCastAPI.request("/trips/" + trip.id, {
+                            method: "DELETE"
+                        });
+                    } catch (apiErr) {
+                        console.warn("Backend delete error:", apiErr);
+                    }
+                }
+
+                card.remove();
+
+                if (tripGrid.children.length === 0) {
+                    emptyState.hidden = false;
+                    showMessage("Your trip was deleted. No trips remaining.");
+                } else {
+                    showMessage("Trip to " + destinationName + " deleted successfully.");
+                }
+
+            } catch (error) {
+                console.error("Delete trip error:", error);
+
+                deleteButton.disabled = false;
+                deleteButton.textContent = "Delete";
+
+                showMessage(
+                    "Could not delete trip: " + error.message,
+                    true
+                );
+            }
+        });
+
+        return card;
+    }
+
+    async function loadDashboard() {
+        const token = AirCastAPI.getToken();
+
+        // 1. Read trips from unified localStorage
+        let localTrips = [];
+        try {
+            localTrips = JSON.parse(localStorage.getItem("aircast_saved_trips") || "[]");
+            if (!Array.isArray(localTrips)) localTrips = [];
+        } catch (_) {
+            localTrips = [];
+        }
+
+        // Redirect to login only if user has no token AND no saved local trips
+        if (!token && localTrips.length === 0) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        try {
+            // Load user profile safely
+            if (token) {
+                try {
+                    const user = await AirCastAPI.getCurrentUser();
+                    welcomeMessage.textContent = "Welcome, " + (user.full_name || "Traveler") + "!";
+                } catch (userError) {
+                    console.warn("Could not load user profile:", userError);
+                    welcomeMessage.textContent = "Welcome to your AirCast Dashboard!";
+                }
+            } else {
+                welcomeMessage.textContent = "Welcome, Traveler! (Saved Trips)";
+            }
+
+            // Load backend trips if logged in
+            let backendTrips = [];
+            if (token) {
+                try {
+                    const res = await AirCastAPI.request("/trips/");
+                    if (Array.isArray(res)) {
+                        backendTrips = res;
+                    }
+                } catch (tripsError) {
+                    console.warn("Could not load backend trips:", tripsError);
+                    if (
+                        tripsError.message.toLowerCase().includes("token") ||
+                        tripsError.message.toLowerCase().includes("credential") ||
+                        tripsError.message.toLowerCase().includes("unauthorized") ||
+                        tripsError.message.toLowerCase().includes("401")
+                    ) {
+                        AirCastAPI.clearToken();
+                        if (localTrips.length === 0) {
+                            window.location.replace("login.html");
+                            return;
+                        }
+                    }
+                }
+            }
+
+            // Load destination names
+            let destinationMap = new Map();
+            try {
+                const destinations = await AirCastAPI.request("/destinations/?limit=500");
+                if (Array.isArray(destinations)) {
+                    destinations.forEach(destination => {
+                        destinationMap.set(
+                            Number(destination.id),
+                            destination.city || destination.name || ("Destination #" + destination.id)
+                        );
+                    });
+                }
+            } catch (destinationError) {
+                console.warn("Could not load destination names:", destinationError);
+            }
+
+            // Also populate destinationMap with local trips metadata
+            localTrips.forEach(t => {
+                if (t.destination_id && (t.city || t.destination_name)) {
+                    destinationMap.set(Number(t.destination_id), t.city || t.destination_name);
+                }
+            });
+
+            // Merge trips: backendTrips + any localTrips not already present in backend
+            const combinedTrips = [...backendTrips];
+            const backendKeys = new Set(backendTrips.map(t => `${t.destination_id}_${t.start_date}`));
+            const backendIds = new Set(backendTrips.map(t => String(t.id)));
+
+            localTrips.forEach(lt => {
+                const key = `${lt.destination_id}_${lt.start_date}`;
+                if (!backendKeys.has(key) && !backendIds.has(String(lt.id))) {
+                    combinedTrips.push(lt);
+                }
+            });
+
+            // Keep localStorage updated with merged trips
+            try {
+                localStorage.setItem("aircast_saved_trips", JSON.stringify(combinedTrips));
+            } catch (_) {}
+
+            tripGrid.replaceChildren();
+
+            if (combinedTrips.length === 0) {
+                emptyState.hidden = false;
+                pageMessage.hidden = true;
+            } else {
+                emptyState.hidden = true;
+                combinedTrips.forEach(trip => {
+                    tripGrid.appendChild(
+                        createTripCard(trip, destinationMap)
+                    );
+                });
+                showMessage("Your trips have been loaded successfully.");
+            }
+
+        } catch (error) {
+            console.error("Dashboard error:", error);
+
+            if (localTrips.length > 0) {
+                emptyState.hidden = true;
+                tripGrid.replaceChildren();
+                localTrips.forEach(trip => {
+                    tripGrid.appendChild(createTripCard(trip, destinationMap));
+                });
+                showMessage("Your saved trips have been loaded.");
+            } else {
+                emptyState.hidden = false;
+                pageMessage.hidden = true;
+            }
+        }
+    }
+
+    document.getElementById("logoutButton")
+        ?.addEventListener("click", () => {
+            AirCastAPI.logout();
+        });
+
+    loadDashboard();
+</script>
+
+</body>
+</html>

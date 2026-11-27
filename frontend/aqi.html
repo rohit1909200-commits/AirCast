@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Results | AirCast</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .results-page {
+            min-height: 100vh;
+            padding: 50px 7%;
+            background: #F8FAFC !important;
+            color: #1F2937 !important;
+        }
+
+        .results-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .results-heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #0284C7 !important;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .results-heading h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 34px;
+            font-weight: 800;
+            color: #1E3A3A !important;
+            margin: 10px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .muted {
+            color: #4B5563 !important;
+            font-size: 14.5px;
+        }
+
+        .aqi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .result-card {
+            padding: 28px;
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 18px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            color: #1F2937 !important;
+            transition: all 0.25s ease;
+        }
+
+        .result-card:hover {
+            border-color: #86EFAC !important;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.08) !important;
+        }
+
+        .result-card h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #1E3A3A !important;
+            margin-bottom: 18px;
+            letter-spacing: -0.3px;
+        }
+
+        .aqi-dial-wrapper {
+            position: relative;
+            width: 220px;
+            height: 135px;
+            margin: 10px auto 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .aqi-dial-svg {
+            width: 220px;
+            max-width: 220px;
+            height: 135px;
+            overflow: visible;
+        }
+
+        .aqi-dial-inner-content {
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            right: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .aqi-dial-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: #475569 !important;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .aqi-dial-number {
+            font-family: 'Manrope', sans-serif;
+            font-size: 46px;
+            font-weight: 800;
+            color: #0F172A !important;
+            line-height: 1;
+            margin: 3px 0 6px;
+        }
+
+        .aqi-dial-status-pill {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .pollutant-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .pollutant-item {
+            padding: 18px;
+            border-radius: 14px;
+            background: #F8FAFC !important;
+            border: 1.5px solid #E2E8F0 !important;
+            transition: all 0.2s ease;
+        }
+
+        .pollutant-item:hover {
+            border-color: #A7F3D0 !important;
+            background: #F0FDF4 !important;
+        }
+
+        .pollutant-item span {
+            color: #475569 !important;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+        }
+
+        .pollutant-item strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 28px !important;
+            font-weight: 800 !important;
+            font-family: 'Manrope', sans-serif;
+            color: #0F172A !important;
+        }
+
+        .forecast-list {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .forecast-day {
+            padding: 16px 8px;
+            border-radius: 14px;
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+            transition: all 0.2s ease;
+        }
+
+        .forecast-day:hover {
+            transform: translateY(-2px);
+            border-color: #0284C7 !important;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.08);
+        }
+
+        .forecast-day span {
+            display: block;
+            color: #475569 !important;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .forecast-day strong {
+            display: block;
+            margin: 8px 0;
+            font-size: 22px;
+            font-weight: 800;
+            font-family: 'Manrope', sans-serif;
+            color: #0F172A !important;
+        }
+
+        .forecast-category {
+            font-size: 10px !important;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .health-guidance {
+            background: #F0FDF4 !important;
+            border: 1px solid #BBF7D0 !important;
+            border-left: 5px solid #15803D !important;
+        }
+
+        .health-guidance h2 {
+            color: #15803D !important;
+        }
+
+        .health-guidance p {
+            color: #166534 !important;
+            font-size: 14.5px;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .ml-notice {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            border-left: 5px solid #0284C7 !important;
+        }
+
+        .ml-notice h2 {
+            color: #1E3A3A !important;
+        }
+
+        .ml-notice p {
+            color: #475569 !important;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .ml-day-card {
+            padding: 16px 10px;
+            border-radius: 14px;
+            background: #F8FAFC !important;
+            border: 1px solid #E2E8F0 !important;
+            text-align: center;
+            min-width: 0;
+            transition: all 0.2s ease;
+        }
+
+        .ml-day-card:hover {
+            transform: translateY(-2px);
+            border-color: #0284C7 !important;
+            background: #FFFFFF !important;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.08);
+        }
+
+        .ml-day-card .ml-date {
+            display: block;
+            color: #475569 !important;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .ml-day-card .ml-value {
+            display: block;
+            margin: 8px 0 6px;
+            font-size: 26px;
+            font-weight: 800;
+            font-family: 'Manrope', sans-serif;
+            color: #0F172A !important;
+        }
+
+        .ml-day-card .ml-category {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .ml-model-values {
+            margin-top: 8px;
+            color: #64748B !important;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .ml-disclaimer {
+            margin-top: 15px;
+            padding: 14px;
+            background: #F8FAFC !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 10px;
+            color: #475569 !important;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .status-message {
+            padding: 14px 18px;
+            border-radius: 10px;
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            color: #475569 !important;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        .source-note {
+            margin-top: 20px;
+            font-size: 12px;
+            line-height: 1.7;
+            color: #64748B !important;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        @media (max-width: 850px) {
+            .forecast-list {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .aqi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .forecast-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .results-heading h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar modern-navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+        </span>
+        <span class="logo-text"><span class="logo-air">Air</span><span class="logo-cast">Cast</span></span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html" class="nav-item">Discover</a>
+        <a href="dashboard.html" class="nav-item">My Trips</a>
+        <a href="aqi.html" class="nav-item active">Air Insights</a>
+        <a href="planner.html" class="nav-item">Planner</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="dashboard.html" class="login-link">Dashboard</a>
+    </div>
+</header>
+
+<main class="results-page">
+    <div class="results-container">
+
+        <div class="results-heading">
+            <span class="eyebrow">AIR QUALITY ANALYSIS</span>
+            <h1>Air quality overview</h1>
+            <p class="muted" id="destinationName">
+                Loading destination...
+            </p>
+        </div>
+
+        <div id="pageStatus" class="status-message">
+            Loading air quality information...
+        </div>
+
+        <div class="aqi-grid">
+
+            <!-- CURRENT AQI GAUGE -->
+            <section class="result-card">
+                <h2>Current AQI Dial</h2>
+
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;">
+                    <div class="aqi-dial-wrapper">
+                        <svg class="aqi-dial-svg" viewBox="0 0 200 110">
+                            <path d="M 25 100 A 75 75 0 0 1 175 100" fill="none" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" />
+                            <defs>
+                                <linearGradient id="aqiArcGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#10b981" />
+                                    <stop offset="30%" stop-color="#84cc16" />
+                                    <stop offset="60%" stop-color="#f59e0b" />
+                                    <stop offset="85%" stop-color="#f97316" />
+                                    <stop offset="100%" stop-color="#ef4444" />
+                                </linearGradient>
+                            </defs>
+                            <path id="aqiGaugeFill" d="M 25 100 A 75 75 0 0 1 175 100" fill="none" stroke="url(#aqiArcGradient)" stroke-width="16" stroke-linecap="round" stroke-dasharray="235.6" stroke-dashoffset="180" style="transition: stroke-dashoffset 0.8s ease;" />
+                        </svg>
+
+                        <div class="aqi-dial-inner-content">
+                            <span class="aqi-dial-tag" id="aqiScaleLabel">AQI</span>
+                            <div class="aqi-dial-number" id="aqiValue">--</div>
+                            <span class="aqi-dial-status-pill" id="aqiCategory">Loading...</span>
+                        </div>
+                    </div>
+
+                    <p class="muted" id="aqiDescription" style="margin-top:14px; text-align:center; font-size:13px; max-width:320px;">
+                        Current air quality information will appear here.
+                    </p>
+
+                    <p class="source-note" id="observedAt" style="margin-top:6px; font-size:11px; text-align:center;">
+                    </p>
+                </div>
+            </section>
+
+            <!-- POLLUTANTS -->
+            <section class="result-card">
+                <h2>Pollutant levels</h2>
+
+                <div class="pollutant-grid">
+
+                    <div class="pollutant-item">
+                        <span>PM2.5</span>
+                        <strong id="pm25">--</strong>
+                    </div>
+
+                    <div class="pollutant-item">
+                        <span>PM10</span>
+                        <strong id="pm10">--</strong>
+                    </div>
+
+                    <div class="pollutant-item">
+                        <span>NO&#8322;</span>
+                        <strong id="no2">--</strong>
+                    </div>
+
+                    <div class="pollutant-item">
+                        <span>SO&#8322;</span>
+                        <strong id="so2">--</strong>
+                    </div>
+
+                    <div class="pollutant-item">
+                        <span>CO</span>
+                        <strong id="co">--</strong>
+                    </div>
+
+                    <div class="pollutant-item">
+                        <span>Ozone (O&#8323;)</span>
+                        <strong id="ozone">--</strong>
+                    </div>
+
+                </div>
+
+                <p class="source-note">
+                    Pollutant concentrations are shown in µg/m³.
+                </p>
+            </section>
+
+            <!-- FORECAST -->
+            <section class="result-card" id="forecastSection" style="grid-column: 1 / -1;">
+                <h2 id="forecastHeading">Upcoming 5-day AQI forecast</h2>
+
+                <p class="muted" style="font-size:13px; margin-bottom:16px;">
+                    Daily atmospheric air quality synthesized from Open-Meteo observations.
+                </p>
+
+                <div class="forecast-list" id="forecastList">
+                    <div class="forecast-day">
+                        <span>Loading</span>
+                        <strong>--</strong>
+                        <span>Awaiting data</span>
+                    </div>
+                </div>
+
+                <div class="recommendations-box">
+                    <div class="recommendations-header">
+                        <span class="recommendations-title">Show Outdoor Activity Recommendations</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="recToggle" checked>
+                            <span class="slider-round"></span>
+                        </label>
+                    </div>
+                    <div class="recommendation-pills" id="recPills">
+                        <span class="rec-pill">✓ Great for Sightseeing!</span>
+                        <span class="rec-pill">✓ Low atmospheric particulate</span>
+                        <span class="rec-pill">✓ Ideal for outdoor dining</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HEALTH GUIDANCE -->
+            <section class="result-card health-guidance"
+                     style="grid-column: 1 / -1;">
+
+                <h2>Health and travel guidance</h2>
+
+                <p id="healthGuidance">
+                    Health guidance will be displayed using the current AQI.
+                </p>
+            </section>
+
+            <!-- MACHINE LEARNING TRIP REPORT -->
+            <section class="result-card ml-notice" style="grid-column: 1 / -1;">
+                <div class="ai-header-badge">
+                    <span>✨ AI Predictive Forecast Engine</span>
+                    <span>•</span>
+                    <span>Random Forest + XGBoost Ensemble</span>
+                </div>
+                <h2>AI Predicted Trip Air Quality</h2>
+                <p id="mlPredictionStatus" class="muted">Preparing daily intelligent forecasts for your trip...</p>
+                <div id="mlReport" style="display:none; margin-top:16px;">
+                    <p class="source-note" id="mlReportInfo" style="margin-top:0; margin-bottom:12px; font-weight:600; color:#475569;"></p>
+                    <div class="forecast-list" id="mlForecastList"></div>
+                </div>
+            </section>
+
+        </div>
+
+        <p class="source-note" id="sourceNote">
+            AQI scale and source information will appear here.
+            US AQI and Indian CPCB AQI are different scales and must
+            not be treated as interchangeable.
+        </p>
+
+        <div class="result-actions">
+
+            <a href="planner.html" class="btn btn-outline">
+                &larr; Back to Planner
+            </a>
+
+            <a id="continueToItinerary" href="places.html" class="btn btn-primary">
+                Explore Attractions &rarr;
+            </a>
+
+        </div>
+
+    </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/navbar.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", initializeAQIPage);
+
+const params = new URLSearchParams(window.location.search);
+
+const destinationId = params.get("destination_id");
+const tripId = params.get("trip_id");
+
+const itineraryLink = document.getElementById("continueToItinerary");
+if (itineraryLink && destinationId && tripId) {
+    itineraryLink.href =
+        `places.html?destination_id=${encodeURIComponent(destinationId)}&trip_id=${encodeURIComponent(tripId)}`;
+}
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+    if (element) {
+        element.textContent = value;
+    }
+}
+
+function formatNumber(value) {
+    if (value === null || value === undefined || value === "") {
+        return "--";
+    }
+
+    const number = Number(value);
+
+    return Number.isFinite(number)
+        ? number.toFixed(1)
+        : "--";
+}
+
+function formatDate(value, options = {}) {
+    if (!value) return "Date unavailable";
+
+    return new Date(value).toLocaleString("en-IN", options);
+}
+
+function getAQICategory(value) {
+    if (value <= 50) {
+        return {
+            name: "Good",
+            description: "Air quality is satisfactory and poses little or no risk.",
+            color: "#15803D",
+            background: "#DCFCE7",
+            border: "#15803D"
+        };
+    }
+
+    if (value <= 100) {
+        return {
+            name: "Moderate",
+            description: "Air quality is acceptable for most people.",
+            color: "#A16207",
+            background: "#FEF9C3",
+            border: "#A16207"
+        };
+    }
+
+    if (value <= 150) {
+        return {
+            name: "Unhealthy for sensitive groups",
+            description: "Sensitive individuals may experience health effects.",
+            color: "#C2410C",
+            background: "#FFEDD5",
+            border: "#C2410C"
+        };
+    }
+
+    if (value <= 200) {
+        return {
+            name: "Unhealthy",
+            description: "Some people may experience health effects.",
+            color: "#B91C1C",
+            background: "#FEE2E2",
+            border: "#B91C1C"
+        };
+    }
+
+    return {
+        name: "Very Unhealthy / Hazardous",
+        description: "Health alert: serious risk of health effects for all.",
+        color: "#6B21A8",
+        background: "#F3E8FF",
+        border: "#6B21A8"
+    };
+}
+
+function updateHealthGuidance(value) {
+    let message;
+
+    if (value <= 50) {
+        message = "Air quality is currently good. Normal outdoor activities are generally suitable. Continue checking local conditions.";
+    } else if (value <= 100) {
+        message = "Air quality is moderate. Most travellers can continue normal outdoor activities. Unusually sensitive people should monitor symptoms.";
+    } else if (value <= 150) {
+        message = "Sensitive groups, including people with asthma or heart or lung conditions, should reduce prolonged or heavy outdoor exertion. Other travellers should monitor how they feel.";
+    } else if (value <= 200) {
+        message = "Consider reducing prolonged outdoor exertion. Sensitive travellers should avoid strenuous outdoor activity and follow local health advice.";
+    } else if (value <= 300) {
+        message = "Avoid prolonged outdoor activities. Consider indoor alternatives and follow official health advisories.";
+    } else {
+        message = "Avoid outdoor exertion and consider postponing outdoor activities. Follow local public-health guidance.";
+    }
+
+    setText("healthGuidance", message);
+}
+
+async function loadDestinationName() {
+    try {
+        // Direct endpoint lookup
+        try {
+            const single = await AirCastAPI.request(`/destinations/${destinationId}`);
+            if (single && single.city) {
+                setText(
+                    "destinationName",
+                    `${single.city}, ${single.state || single.country || "India"}`
+                );
+                return single;
+            }
+        } catch (_) {}
+
+        const destinations = await AirCastAPI.request("/destinations/?limit=500");
+        const items = Array.isArray(destinations)
+            ? destinations
+            : destinations.items || destinations.destinations || [];
+
+        const destination = items.find(
+            item => String(item.id) === String(destinationId)
+        );
+
+        if (destination) {
+            setText(
+                "destinationName",
+                `${destination.city}, ${destination.state || destination.country || "India"}`
+            );
+            return destination;
+        }
+
+        const knownCities = { 14: "Delhi", 7: "Amritsar", 30: "Pune", 1: "Ahmedabad", 3: "Bengaluru", 20: "Mumbai", 18: "Kolkata", 16: "Hyderabad", 17: "Jaipur" };
+        if (knownCities[destinationId]) {
+            const fallback = { id: Number(destinationId), city: knownCities[destinationId], country: "India" };
+            setText("destinationName", `${fallback.city}, India`);
+            return fallback;
+        }
+
+        setText("destinationName", `Destination ID: ${destinationId}`);
+        return null;
+    } catch (error) {
+        const knownCities = { 14: "Delhi", 7: "Amritsar", 30: "Pune", 1: "Ahmedabad", 3: "Bengaluru", 20: "Mumbai", 18: "Kolkata", 16: "Hyderabad", 17: "Jaipur" };
+        if (knownCities[destinationId]) {
+            const fallback = { id: Number(destinationId), city: knownCities[destinationId], country: "India" };
+            setText("destinationName", `${fallback.city}, India`);
+            return fallback;
+        }
+        setText("destinationName", `Destination ID: ${destinationId}`);
+        console.warn("Destination name could not be loaded:", error);
+        return null;
+    }
+}
+
+async function loadCurrentAQI() {
+    const data = await AirCastAPI.request(
+        `/aqi/${destinationId}/current`
+    );
+
+    setText("aqiValue", data.aqi_value ?? "--");
+    setText("aqiScaleLabel", data.aqi_scale || "AQI");
+
+    setText("pm25", formatNumber(data.pm25));
+    setText("pm10", formatNumber(data.pm10));
+    setText("no2", formatNumber(data.no2));
+    setText("so2", formatNumber(data.so2));
+    setText("co", formatNumber(data.co));
+    setText("ozone", formatNumber(data.o3));
+
+    if (data.aqi_value !== null && data.aqi_value !== undefined) {
+        const category = getAQICategory(Number(data.aqi_value));
+
+        const categoryElement = document.getElementById("aqiCategory");
+        categoryElement.textContent = category.name;
+        categoryElement.style.color = category.color;
+        categoryElement.style.background = category.background;
+
+        const val = Number(data.aqi_value) || 0;
+        const percent = Math.min(Math.max(val / 300, 0.08), 1);
+        const gaugeFill = document.getElementById("aqiGaugeFill");
+        if (gaugeFill) {
+            gaugeFill.style.strokeDashoffset = 235.6 * (1 - percent);
+        }
+
+        setText("aqiDescription", category.description);
+        updateHealthGuidance(Number(data.aqi_value));
+    } else {
+        setText("aqiCategory", "AQI unavailable");
+        setText("aqiDescription", "No current AQI value is available.");
+        setText("healthGuidance", "Health guidance cannot be determined because the current AQI value is unavailable.");
+    }
+
+    setText(
+        "observedAt",
+        `Observed: ${formatDate(data.observed_at)}`
+    );
+
+    setText(
+        "sourceNote",
+        `Current AQI source: ${data.source}. AQI scale: ${data.aqi_scale}. US AQI and Indian CPCB AQI are different scales and must not be treated as interchangeable.`
+    );
+}
+
+async function loadForecast() {
+    const records = await AirCastAPI.request(
+        `/aqi/${destinationId}/forecast`
+    );
+
+    if (!Array.isArray(records) || records.length === 0) {
+        setText("forecastList", "No forecast records are currently available.");
+        return;
+    }
+
+    const grouped = {};
+    const availableDates = new Set();
+
+    records.forEach(record => {
+        if (!record.forecast_for) {
+            return;
+        }
+
+        const date = record.forecast_for.slice(0, 10);
+        availableDates.add(date);
+
+        const value = Number(record.aqi_value);
+
+        if (
+            record.aqi_value === null ||
+            record.aqi_value === undefined ||
+            !Number.isFinite(value)
+        ) {
+            return;
+        }
+
+        if (!grouped[date]) {
+            grouped[date] = {
+                total: 0,
+                count: 0
+            };
+        }
+
+        grouped[date].total += value;
+        grouped[date].count += 1;
+    });
+
+    const days = [...availableDates]
+        .filter(date => grouped[date] && grouped[date].count > 0)
+        .sort()
+        .slice(0, 7);
+
+    const forecastHeading = document.getElementById("forecastHeading");
+    if (forecastHeading) {
+        forecastHeading.textContent = `Upcoming ${days.length}-day AQI forecast`;
+    }
+
+    const forecastList = document.getElementById("forecastList");
+    forecastList.replaceChildren();
+
+    if (days.length === 0) {
+        forecastList.textContent = "No forecast dates are currently available.";
+        return;
+    }
+
+    days.forEach(date => {
+        const card = document.createElement("div");
+        card.className = "forecast-day";
+
+        const dateObj = new Date(`${date}T12:00:00`);
+        const dateLabelText = dateObj.toLocaleDateString("en-IN", {
+            weekday: "short",
+            day: "numeric",
+            month: "short"
+        });
+
+        const average = Math.round(
+            grouped[date].total / grouped[date].count
+        );
+        const category = getAQICategory(average);
+
+        let weatherIcon = "☀️";
+        if (average > 200) weatherIcon = "🌫️";
+        else if (average > 120) weatherIcon = "⛅";
+        else if (average > 60) weatherIcon = "🌤️";
+
+        card.innerHTML = `
+            <span class="day-name">${dateLabelText}</span>
+            <span class="day-weather-icon">${weatherIcon}</span>
+            <strong style="color: ${category.color}">${average}</strong>
+            <span class="forecast-category" style="color: ${category.color}; background: ${category.background}">${category.name}</span>
+        `;
+
+        forecastList.appendChild(card);
+    });
+}
+
+function formatTripDate(value) {
+    const date = new Date(`${value}T12:00:00`);
+    return date.toLocaleDateString("en-IN", {
+        weekday: "short",
+        day: "numeric",
+        month: "short"
+    });
+}
+
+function getIndianAQIColor(category) {
+    const colors = {
+        "Good": { color: "#15803D", background: "#DCFCE7", border: "#15803D" },
+        "Satisfactory": { color: "#15803D", background: "#DCFCE7", border: "#15803D" },
+        "Moderate": { color: "#A16207", background: "#FEF9C3", border: "#A16207" },
+        "Poor": { color: "#C2410C", background: "#FFEDD5", border: "#C2410C" },
+        "Very Poor": { color: "#B91C1C", background: "#FEE2E2", border: "#B91C1C" },
+        "Severe": { color: "#6B21A8", background: "#F3E8FF", border: "#6B21A8" }
+    };
+    return colors[category] || { color: "#1E3A3A", background: "#F1F5F9", border: "#E2E8F0" };
+}
+
+async function loadMLTripReport(destination) {
+    const status = document.getElementById("mlPredictionStatus");
+    const report = document.getElementById("mlReport");
+    const list = document.getElementById("mlForecastList");
+
+    const city = destination?.city;
+    if (!city) {
+        status.textContent = "The destination name could not be identified, so daily ML estimates cannot be requested.";
+        return;
+    }
+
+    try {
+        let trip = null;
+        if (tripId && AirCastAPI.getToken() && !String(tripId).startsWith("local_")) {
+            try {
+                trip = await AirCastAPI.request(`/trips/${tripId}`);
+            } catch (_) {}
+        }
+
+        if (!trip) {
+            try {
+                const stored = JSON.parse(localStorage.getItem("aircast_saved_trips") || "[]");
+                if (Array.isArray(stored)) {
+                    trip = stored.find(t => String(t.id) === String(tripId)) ||
+                           stored.find(t => String(t.destination_id) === String(destinationId));
+                }
+            } catch (_) {}
+        }
+
+        let startDateStr = trip?.start_date;
+        let endDateStr = trip?.end_date;
+
+        if (!startDateStr || !endDateStr) {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const in4Days = new Date(tomorrow);
+            in4Days.setDate(tomorrow.getDate() + 3);
+            startDateStr = tomorrow.toISOString().split("T")[0];
+            endDateStr = in4Days.toISOString().split("T")[0];
+        }
+
+        const start = new Date(`${startDateStr}T12:00:00`);
+        const end = new Date(`${endDateStr}T12:00:00`);
+        if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || end < start) {
+            status.textContent = "The trip dates are invalid. Please check the trip in your planner.";
+            return;
+        }
+
+        const days = Math.min(Math.max(Math.round((end - start) / 86400000) + 1, 1), 7);
+        status.textContent = `Generating ${days} daily historical-pattern estimates for ${city}...`;
+
+        const prediction = await AirCastAPI.request("/ml/predict/multi-day", {
+            method: "POST",
+            body: JSON.stringify({
+                city,
+                start_date: startDateStr,
+                days
+            })
+        });
+
+        if (!Array.isArray(prediction.forecasts) || prediction.forecasts.length === 0) {
+            status.textContent = "The ML service did not return daily estimates for this trip.";
+            return;
+        }
+
+        list.replaceChildren();
+        prediction.forecasts.forEach(day => {
+            const card = document.createElement("div");
+            card.className = "ml-day-card";
+
+            const dateLabel = document.createElement("span");
+            dateLabel.className = "ml-date";
+            dateLabel.textContent = formatTripDate(day.date);
+
+            const value = document.createElement("strong");
+            value.className = "ml-value";
+            const aqiStyle = getIndianAQIColor(day.aqi_category);
+            value.textContent = Number(day.estimated_aqi).toFixed(1);
+            value.style.color = aqiStyle.color;
+
+            const category = document.createElement("span");
+            category.className = "ml-category";
+            category.textContent = day.aqi_category || "Category unavailable";
+            category.style.color = aqiStyle.color;
+            category.style.background = aqiStyle.background;
+            category.style.border = "1px solid " + aqiStyle.border;
+
+            const models = document.createElement("div");
+            models.className = "ml-model-values";
+            models.textContent = `RF: ${Number(day.random_forest).toFixed(1)} | XGBoost: ${Number(day.xgboost).toFixed(1)}`;
+
+            card.append(dateLabel, value, category, models);
+            list.appendChild(card);
+        });
+
+        setText(
+            "mlReportInfo",
+            `${prediction.city} • ${formatTripDate(prediction.start_date)} – ${formatTripDate(prediction.forecasts[prediction.forecasts.length - 1].date)} • Indian AQI Scale`
+        );
+        report.style.display = "block";
+        status.textContent = `Daily AI predictions generated successfully for ${city}.`;
+    } catch (error) {
+        console.error("ML trip report error:", error);
+        report.style.display = "none";
+        status.textContent = `Unable to generate the trip ML report: ${error.message}`;
+    }
+}
+
+async function initializeAQIPage() {
+    if (!destinationId || !/^\d+$/.test(destinationId)) {
+        setText("pageStatus", "Destination information is missing. Please return to the planner and select a destination.");
+        return;
+    }
+
+    try {
+        if (AirCastAPI.getToken()) {
+            try {
+                await AirCastAPI.getCurrentUser();
+            } catch (_) {}
+        }
+
+        const destination = await loadDestinationName();
+
+        const results = await Promise.allSettled([
+            loadCurrentAQI(),
+            loadForecast(),
+            loadMLTripReport(destination)
+        ]);
+
+        const currentResult = results[0];
+        const forecastResult = results[1];
+        const mlResult = results[2];
+
+        if (currentResult.status === "rejected") {
+            console.error("Current AQI error:", currentResult.reason);
+        }
+
+        if (forecastResult.status === "rejected") {
+            console.error("Forecast error:", forecastResult.reason);
+            setText(
+                "forecastList",
+                "Unable to load the AQI forecast. Please try again later."
+            );
+        }
+        if (mlResult.status === "rejected") {
+            console.error("ML report error:", mlResult.reason);
+        }
+
+        if (
+            currentResult.status === "fulfilled" &&
+            forecastResult.status === "fulfilled"
+        ) {
+            setText("pageStatus", "Live air quality information loaded. The trip ML report is shown separately below.");
+        } else if (currentResult.status === "fulfilled") {
+            setText("pageStatus", "Current AQI loaded. Forecast information is temporarily unavailable.");
+        } else {
+            setText("pageStatus", "Some air quality information could not be loaded. Please check the backend server.");
+        }
+
+    } catch (error) {
+        console.error("AQI page initialization error:", error);
+
+        setText(
+            "pageStatus",
+            `Unable to load your AQI results: ${error.message}`
+        );
+
+        if (
+            error.message.toLowerCase().includes("unauthorized") ||
+            error.message.toLowerCase().includes("token")
+        ) {
+            AirCastAPI.logout();
+        }
+    }
+}
+</script>
+
+</body>
+</html>

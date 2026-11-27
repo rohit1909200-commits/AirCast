@@ -1,0 +1,22 @@
+Horizon_Days,Model,Rows,MAE,RMSE,R2,Category_Accuracy_Pct
+1,Previous-day persistence,521,20.967,35.708,0.8052,77.54
+1,Original XGBoost,521,22.582,35.358,0.809,71.59
+1,Weather-enhanced XGBoost,521,21.822,33.726,0.8262,71.59
+2,Previous-day persistence,519,27.788,43.957,0.6225,67.05
+2,Original XGBoost,519,27.811,41.059,0.6706,65.51
+2,Weather-enhanced XGBoost,519,28.134,40.363,0.6817,60.31
+3,Previous-day persistence,511,30.824,50.052,0.4242,64.97
+3,Original XGBoost,511,32.299,47.775,0.4754,62.43
+3,Weather-enhanced XGBoost,511,33.41,47.998,0.4704,57.93
+5,Previous-day persistence,513,33.168,50.208,0.4982,61.79
+5,Original XGBoost,513,33.412,46.985,0.5605,59.84
+5,Weather-enhanced XGBoost,513,37.322,52.235,0.4568,57.12
+7,Previous-day persistence,510,32.302,51.512,0.4687,63.53
+7,Original XGBoost,510,31.536,43.855,0.6149,61.57
+7,Weather-enhanced XGBoost,510,38.058,51.829,0.4621,53.53
+14,Previous-day persistence,510,32.573,48.474,0.503,62.16
+14,Original XGBoost,510,32.275,43.509,0.5996,60.59
+14,Weather-enhanced XGBoost,510,45.3,61.998,0.187,50.39
+30,Previous-day persistence,501,40.956,61.533,-0.2216,54.09
+30,Original XGBoost,501,41.504,56.235,-0.0203,52.89
+30,Weather-enhanced XGBoost,501,62.293,86.317,-1.4039,38.72

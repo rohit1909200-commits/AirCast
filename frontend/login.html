@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AirCast</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background-color: var(--surface-bg) !important;
+            color: var(--text-primary) !important;
+            font-family: 'DM Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            background: var(--surface-bg);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 42px;
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .auth-logo {
+            display: block;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-card h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+            font-weight: 800;
+            text-align: center;
+            color: var(--brand-dark);
+        }
+
+        .auth-subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 14px;
+            margin: 8px 0 28px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--brand-dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font: inherit;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-cta);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .password-wrap {
+            display: flex;
+            gap: 8px;
+        }
+
+        .password-wrap input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .show-password {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0 12px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .auth-submit {
+            width: 100%;
+            border: none;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        .auth-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            display: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-message.success {
+            display: block;
+            background: #eaf7ee;
+            color: #216b3b;
+        }
+
+        .form-message.error {
+            display: block;
+            background: #fff0f0;
+            color: #a32929;
+        }
+
+        .auth-footer {
+            margin-top: 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .back-home {
+            display: block;
+            margin-top: 22px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="auth-page">
+        <section class="auth-card">
+
+            <a href="index.html" class="logo auth-logo" style="justify-content: center;">
+                <span class="logo-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                    </svg>
+                </span>
+                <span class="logo-text"><span class="logo-air">Air</span><span class="logo-cast">Cast</span></span>
+            </a>
+
+            <h1>Welcome back!</h1>
+
+            <p class="auth-subtitle">
+                Login to continue planning smarter journeys.
+            </p>
+
+            <div id="formMessage" class="form-message" role="alert"></div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="togglePassword"
+                        >Show</button>
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="btn btn-primary auth-submit"
+                >
+                    Login to AirCast →
+                </button>
+
+            </form>
+
+            <p class="auth-footer">
+                Don't have an account?
+                <a href="register.html">Create account</a>
+            </p>
+
+            <a href="index.html" class="back-home">
+                ← Back to homepage
+            </a>
+
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+<script src="js/navbar.js"></script>
+
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const loginButton = document.getElementById("loginButton");
+        const formMessage = document.getElementById("formMessage");
+
+        // Show or hide password
+        document.getElementById("togglePassword")
+            .addEventListener("click", () => {
+
+                const password = document.getElementById("password");
+                const button = document.getElementById("togglePassword");
+
+                password.type =
+                    password.type === "password" ? "text" : "password";
+
+                button.textContent =
+                    password.type === "password" ? "Show" : "Hide";
+            });
+
+        function showMessage(message, type) {
+            formMessage.textContent = message;
+            formMessage.className = "form-message " + type;
+        }
+
+        // Connect login form to FastAPI
+        loginForm.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging in...";
+
+            try {
+
+                const result = await AirCastAPI.login({
+                    email: email,
+                    password: password
+                });
+
+                if (!result.access_token) {
+                    throw new Error("The server did not return an access token.");
+                }
+
+                showMessage(
+                    "Login successful! Redirecting to your dashboard...",
+                    "success"
+                );
+
+                loginForm.reset();
+
+                setTimeout(() => {
+                    window.location.href = "dashboard.html";
+                }, 1200);
+
+            } catch (error) {
+
+                AirCastAPI.clearToken();
+
+                showMessage(
+                    error.message || "Login failed. Please try again.",
+                    "error"
+                );
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Login to AirCast →";
+            }
+        });
+    </script>
+
+</body>
+</html>

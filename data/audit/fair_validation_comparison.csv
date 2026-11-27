@@ -1,0 +1,4 @@
+Model,Rows,MAE,RMSE,R2,Category_Accuracy_%
+Previous-day baseline,6741,23.93,38.735,0.8249,70.79
+Random Forest,6741,24.135,37.039,0.8399,70.06
+XGBoost,6741,23.846,36.772,0.8422,70.85

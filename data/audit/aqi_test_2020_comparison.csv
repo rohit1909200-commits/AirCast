@@ -1,0 +1,3 @@
+Model,Rows,MAE,RMSE,R2,Category_Accuracy_%
+Previous-day baseline,4330,17.695,30.45,0.8052,77.44
+XGBoost,4330,19.174,29.807,0.8133,73.72

@@ -1,0 +1,27 @@
+City,State,Latitude,Longitude,Coordinate_Source
+Ahmedabad,Gujarat,23.02579,72.58727,Open-Meteo
+Aizawl,Mizoram,23.7289,92.7179,Open-Meteo
+Amaravati,Andhra Pradesh,16.515083,80.518167,XKDR station
+Amritsar,Punjab,31.6223,74.8753,Open-Meteo
+Bengaluru,Karnataka,12.9719,77.5937,Open-Meteo
+Bhopal,Madhya Pradesh,23.2547,77.4029,Open-Meteo
+Brajrajnagar,Odisha,21.8167,83.9167,Open-Meteo
+Chandigarh,Chandigarh,30.7363,76.7884,Open-Meteo
+Chennai,Tamil Nadu,13.0878,80.2785,Open-Meteo
+Coimbatore,Tamil Nadu,11.0055,76.9661,Open-Meteo
+Delhi,Delhi,28.6519,77.2315,Open-Meteo
+Ernakulam,Kerala,9.9671,76.2904,Open-Meteo
+Gurugram,Haryana,28.4601,77.0263,Open-Meteo
+Guwahati,Assam,26.1844,91.7458,Open-Meteo
+Hyderabad,Telangana,17.384,78.4564,Open-Meteo
+Jaipur,Rajasthan,26.9196,75.7878,Open-Meteo
+Jorapokhar,Jharkhand,23.706958,86.412675,Approximate Dhanbad locality
+Kochi,Kerala,9.9399,76.2602,Open-Meteo
+Kolkata,West Bengal,22.5626,88.363,Open-Meteo
+Lucknow,Uttar Pradesh,26.8393,80.9231,Open-Meteo
+Mumbai,Maharashtra,19.0728,72.8826,Open-Meteo
+Patna,Bihar,25.5941,85.1356,Open-Meteo
+Shillong,Meghalaya,25.5689,91.8831,Open-Meteo
+Talcher,Odisha,20.9493,85.2335,Open-Meteo
+Thiruvananthapuram,Kerala,8.4855,76.9492,Open-Meteo
+Visakhapatnam,Andhra Pradesh,17.6801,83.2016,Open-Meteo

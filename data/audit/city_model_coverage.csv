@@ -1,0 +1,27 @@
+City,Total_Records,First_Date,Last_Date,Valid_AQI_Records,Valid_AQI_Percentage,Coverage_Level,Freshness_Status
+Delhi,2009,2015-01-01,2020-07-01,1951,97.11,Strong historical coverage,Historical only - latest dataset date: 2020-07-01
+Bengaluru,2009,2015-01-01,2020-07-01,1910,95.07,Strong historical coverage,Historical only - latest dataset date: 2020-07-01
+Chennai,2009,2015-01-01,2020-07-01,1884,93.78,Strong historical coverage,Historical only - latest dataset date: 2020-07-01
+Lucknow,2009,2015-01-01,2020-07-01,1878,93.48,Strong historical coverage,Historical only - latest dataset date: 2020-07-01
+Hyderabad,2006,2015-01-04,2020-07-01,1876,93.52,Strong historical coverage,Historical only - latest dataset date: 2020-07-01
+Patna,1858,2015-06-01,2020-07-01,1434,77.18,Strong historical coverage,Historical only - latest dataset date: 2020-07-01
+Gurugram,1679,2015-11-27,2020-07-01,1431,85.23,Strong historical coverage,Historical only - latest dataset date: 2020-07-01
+Visakhapatnam,1462,2016-07-01,2020-07-01,1171,80.1,Strong historical coverage,Historical only - latest dataset date: 2020-07-01
+Amritsar,1221,2017-02-27,2020-07-01,1122,91.89,Strong historical coverage,Historical only - latest dataset date: 2020-07-01
+Jaipur,1114,2017-06-14,2020-07-01,1094,98.2,Strong historical coverage,Historical only - latest dataset date: 2020-07-01
+Thiruvananthapuram,1112,2017-06-16,2020-07-01,1052,94.6,Strong historical coverage,Historical only - latest dataset date: 2020-07-01
+Ahmedabad,2009,2015-01-01,2020-07-01,922,45.89,Moderate historical coverage,Historical only - latest dataset date: 2020-07-01
+Amaravati,951,2017-11-24,2020-07-01,841,88.43,Moderate historical coverage,Historical only - latest dataset date: 2020-07-01
+Mumbai,2009,2015-01-01,2020-07-01,775,38.58,Moderate historical coverage,Historical only - latest dataset date: 2020-07-01
+Jorapokhar,1169,2017-04-20,2020-07-01,764,65.36,Moderate historical coverage,Historical only - latest dataset date: 2020-07-01
+Kolkata,814,2018-04-10,2020-07-01,754,92.63,Moderate historical coverage,Historical only - latest dataset date: 2020-07-01
+Brajrajnagar,938,2017-12-07,2020-07-01,713,76.01,Moderate historical coverage,Historical only - latest dataset date: 2020-07-01
+Talcher,925,2017-12-20,2020-07-01,694,75.03,Moderate historical coverage,Historical only - latest dataset date: 2020-07-01
+Guwahati,502,2019-02-16,2020-07-01,493,98.21,Limited historical coverage,Historical only - latest dataset date: 2020-07-01
+Coimbatore,386,2019-06-12,2020-07-01,344,89.12,Limited historical coverage,Historical only - latest dataset date: 2020-07-01
+Chandigarh,304,2019-09-02,2020-07-01,299,98.36,Limited historical coverage,Historical only - latest dataset date: 2020-07-01
+Bhopal,289,2019-09-17,2020-07-01,278,96.19,Limited historical coverage,Historical only - latest dataset date: 2020-07-01
+Shillong,310,2019-08-27,2020-07-01,205,66.13,Limited historical coverage,Historical only - latest dataset date: 2020-07-01
+Kochi,162,2020-01-22,2020-07-01,158,97.53,Limited historical coverage,Historical only - latest dataset date: 2020-07-01
+Ernakulam,162,2020-01-22,2020-07-01,153,94.44,Limited historical coverage,Historical only - latest dataset date: 2020-07-01
+Aizawl,113,2020-03-11,2020-07-01,111,98.23,Limited historical coverage,Historical only - latest dataset date: 2020-07-01

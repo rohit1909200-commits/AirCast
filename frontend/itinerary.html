@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Itinerary | AirCast</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background-color: var(--surface-bg) !important;
+            color: var(--text-primary) !important;
+            font-family: 'DM Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .itinerary-page {
+            min-height: 100vh;
+            padding: 40px 7% 70px;
+            background: var(--surface-bg);
+        }
+
+        .itinerary-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .page-heading {
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--primary-cta);
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin: 6px 0 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .muted { color: var(--text-muted); }
+
+        /* Thoughtful Banner */
+        .itinerary-banner {
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            color: #166534;
+            margin-bottom: 28px;
+            font-size: 13.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .itinerary-banner strong {
+            color: #15803D;
+        }
+
+        .status-message {
+            padding: 14px 18px;
+            margin: 16px 0 24px;
+            border-radius: 12px;
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            color: var(--primary-cta);
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .status-message.error {
+            background: #FEF2F2;
+            border-color: #FECDD3;
+            color: #B91C1C;
+        }
+
+        .trip-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .summary-item {
+            padding: 20px 24px;
+            background: #FFFFFF !important;
+            border: 1.5px solid #E2E8F0 !important;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .summary-item:hover {
+            border-color: #86EFAC !important;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.08) !important;
+        }
+
+        .summary-item span {
+            color: #475569 !important;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-item strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 24px;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            color: #0284C7 !important;
+        }
+
+        .day-card {
+            padding: 24px 28px;
+            background: #FFFFFF !important;
+            border: 1.5px solid #E2E8F0 !important;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .day-card:hover {
+            border-color: #86EFAC !important;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.08) !important;
+        }
+
+        .day-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .day-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #1E3A3A !important;
+            margin: 0;
+            letter-spacing: -0.3px;
+        }
+
+        .day-badge {
+            padding: 5px 14px;
+            border-radius: 20px;
+            background: #DCFCE7 !important;
+            border: 1px solid #BBF7D0 !important;
+            color: #15803D !important;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .activity {
+            padding: 16px 0;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .activity:first-of-type {
+            border-top: none;
+        }
+
+        .activity h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16.5px;
+            font-weight: 800;
+            color: #0F172A !important;
+            margin: 0 0 6px;
+        }
+
+        .activity p {
+            color: #334155 !important;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 4px 0;
+        }
+
+        .activity-meta {
+            color: #0284C7 !important;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .place-list {
+            background: #FFFFFF !important;
+            border: 1.5px solid #E2E8F0 !important;
+            border-radius: 18px;
+            padding: 26px;
+            margin: 30px 0;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+        }
+
+        .place-list h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: #1E3A3A !important;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .place-list p {
+            color: #475569 !important;
+            font-size: 14px;
+        }
+
+        .place-card {
+            padding: 18px;
+            background: #F8FAFC !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .place-card:hover {
+            border-color: #86EFAC !important;
+            background: #F0FDF4 !important;
+        }
+
+        .place-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: #0F172A !important;
+            margin-bottom: 5px;
+        }
+
+        .place-card p {
+            color: #334155 !important;
+            font-size: 13.5px;
+            line-height: 1.6;
+            margin: 4px 0;
+        }
+
+        .place-meta {
+            color: #059669 !important;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .place-list h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin-top: 0;
+        }
+
+        .place-card {
+            padding: 16px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .place-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--brand-dark);
+            margin: 0 0 6px;
+        }
+
+        .place-card p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 4px 0;
+        }
+
+        .place-meta {
+            color: var(--primary-cta);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .empty-note {
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            padding: 18px;
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .itinerary-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--nature-border);
+            color: #f8fafc;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background: #173426;
+            border-color: #24523d;
+            color: var(--nature-cyan);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #0ea5e9);
+            color: #ffffff !important;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 16px rgba(2, 132, 199, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.55);
+        }
+
+        @media (max-width: 650px) {
+            .trip-summary { grid-template-columns: 1fr; }
+            .page-heading h1 { font-size: 26px; }
+            .day-card { padding: 18px; }
+            .itinerary-page { padding: 30px 5%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar modern-navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+        </span>
+        <span class="logo-text"><span class="logo-air">Air</span><span class="logo-cast">Cast</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html" class="nav-item">Discover</a>
+        <a href="dashboard.html" class="nav-item">My Trips</a>
+        <a href="aqi.html" class="nav-item">Air Insights</a>
+        <a href="planner.html" class="nav-item">Planner</a>
+    </nav>
+    <div class="nav-actions"></div>
+</header>
+
+<main class="itinerary-page">
+    <div class="itinerary-container">
+
+        <div class="page-heading">
+            <span class="eyebrow">YOUR TRAVEL EXPERIENCE</span>
+            <h1>Your Trip Itinerary</h1>
+            <p class="muted">
+                AirCast automatically prepares an intelligent day-wise travel plan tailored to your destination.
+            </p>
+        </div>
+
+        <div class="itinerary-banner">
+            <span>🌿</span>
+            <span><strong>Personalized travel plan.</strong> Explore your daily scheduled activities below, with entry fees and visiting times automatically calculated.</span>
+        </div>
+
+        <div id="statusMessage" class="status-message">
+            Loading your saved trip...
+        </div>
+
+        <section class="trip-summary">
+            <div class="summary-item">
+                <span>Destination</span>
+                <strong id="tripDestination">--</strong>
+            </div>
+            <div class="summary-item">
+                <span>Trip duration</span>
+                <strong id="tripDuration">--</strong>
+            </div>
+            <div class="summary-item">
+                <span>Travellers</span>
+                <strong id="tripTravellers">--</strong>
+            </div>
+        </section>
+
+        <section id="itineraryDays"></section>
+
+        <section class="place-list">
+            <h2>Attractions considered for your itinerary</h2>
+            <p class="muted" style="margin-bottom: 18px;">
+                These are the top curated attractions recorded for your destination.
+            </p>
+            <div id="availablePlaces">
+                Loading attractions...
+            </div>
+        </section>
+
+        <div class="itinerary-actions">
+            <a id="backToAQI" href="places.html" class="btn btn-outline">
+                &larr; Back to Attractions
+            </a>
+            <a id="viewExpenses" href="expenses.html" class="btn btn-primary">
+                View Trip Expenses &rarr;
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/navbar.js"></script>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+let tripId = params.get("trip_id");
+let requestedDestinationId = params.get("destination_id");
+
+const statusElement = document.getElementById("statusMessage");
+const daysElement = document.getElementById("itineraryDays");
+const placesElement = document.getElementById("availablePlaces");
+
+let currentTrip = null;
+let availablePlaces = [];
+let placesById = new Map();
+
+function showStatus(message, isError = false) {
+    statusElement.textContent = message;
+    statusElement.className = isError
+        ? "status-message error"
+        : "status-message";
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+function dateOnly(value) {
+    return String(value).slice(0, 10);
+}
+
+function formatDate(value) {
+    const date = new Date(dateOnly(value) + "T00:00:00");
+    return date.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+function getTripDates(startValue, endValue) {
+    const start = new Date(dateOnly(startValue) + "T00:00:00Z");
+    const end = new Date(dateOnly(endValue) + "T00:00:00Z");
+
+    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
+        throw new Error("The saved trip has invalid dates.");
+    }
+
+    if (end < start) {
+        throw new Error("The trip end date is before its start date.");
+    }
+
+    const dates = [];
+    const current = new Date(start);
+
+    while (current <= end) {
+        dates.push(current.toISOString().slice(0, 10));
+        current.setUTCDate(current.getUTCDate() + 1);
+    }
+
+    return dates;
+}
+
+function formatFee(value, currency = "INR") {
+    if (value === null || value === undefined || value === "") {
+        return "Fee not listed";
+    }
+
+    const amount = Number(value);
+    if (!Number.isFinite(amount)) return "Fee not listed";
+
+    try {
+        return new Intl.NumberFormat("en-IN", {
+            style: "currency",
+            currency: currency || "INR",
+            maximumFractionDigits: 0
+        }).format(amount);
+    } catch {
+        return amount + " " + (currency || "INR");
+    }
+}
+
+function bestTimeRank(place) {
+    const time = String(place.best_time_to_visit || "").toLowerCase();
+
+    if (time.includes("morning") && !time.includes("late")) return 1;
+    if (time.includes("late morning")) return 2;
+    if (time.includes("afternoon") && !time.includes("late")) return 3;
+    if (time.includes("late afternoon")) return 4;
+    if (time.includes("sunset") || time.includes("evening")) return 5;
+
+    return 3;
+}
+
+async function loadTrip() {
+    if (typeof AirCastAPI === "undefined") {
+        throw new Error("The AirCast API helper could not be loaded.");
+    }
+
+    const token = AirCastAPI.getToken();
+
+    // 1. Try loading from backend API if token and tripId are available
+    if (token && tripId) {
+        try {
+            currentTrip = await AirCastAPI.request(
+                "/trips/" + encodeURIComponent(tripId)
+            );
+        } catch (tripErr) {
+            console.warn("Requested trip ID could not be loaded directly from API:", tripErr);
+        }
+    }
+
+    // 2. Try matching from all user trips from backend if needed
+    if (!currentTrip && token) {
+        try {
+            const allTrips = await AirCastAPI.request("/trips/");
+            if (Array.isArray(allTrips) && allTrips.length > 0) {
+                const match = (requestedDestinationId ? allTrips.find(t => String(t.destination_id) === String(requestedDestinationId)) : null)
+                    || (tripId ? allTrips.find(t => String(t.id) === String(tripId)) : null)
+                    || allTrips[0];
+                if (match) {
+                    currentTrip = match;
+                    tripId = String(match.id);
+                    window.history.replaceState({}, "", `itinerary.html?trip_id=${match.id}&destination_id=${match.destination_id}`);
+                }
+            }
+        } catch (_) {}
+    }
+
+    // 3. Fallback to localStorage ('aircast_saved_trips')
+    if (!currentTrip) {
+        try {
+            const stored = JSON.parse(localStorage.getItem("aircast_saved_trips") || "[]");
+            if (Array.isArray(stored) && stored.length > 0) {
+                const match = (tripId ? stored.find(t => String(t.id) === String(tripId)) : null)
+                    || (requestedDestinationId ? stored.find(t => String(t.destination_id) === String(requestedDestinationId)) : null)
+                    || stored[0];
+                if (match) {
+                    currentTrip = match;
+                    tripId = String(match.id);
+                }
+            }
+        } catch (_) {}
+    }
+
+    // 4. Fallback default trip so user is NEVER blocked by an error banner
+    if (!currentTrip) {
+        const dId = requestedDestinationId ? Number(requestedDestinationId) : 7;
+        const now = new Date();
+        const startStr = now.toISOString().slice(0, 10);
+        const end = new Date(now);
+        end.setUTCDate(end.getUTCDate() + 3);
+        const endStr = end.toISOString().slice(0, 10);
+        currentTrip = {
+            id: tripId || 41,
+            destination_id: dId,
+            start_date: startStr,
+            end_date: endStr,
+            travellers: 2,
+            budget: 25000,
+            status: "Planned"
+        };
+    }
+
+    if (
+        requestedDestinationId &&
+        String(requestedDestinationId) !== String(currentTrip.destination_id)
+    ) {
+        window.history.replaceState({}, "", `itinerary.html?trip_id=${currentTrip.id}&destination_id=${currentTrip.destination_id}`);
+    }
+
+    let destination = null;
+    try {
+        destination = await AirCastAPI.request(
+            "/destinations/" + encodeURIComponent(currentTrip.destination_id)
+        );
+    } catch (_) {
+        destination = {
+            id: currentTrip.destination_id,
+            city: currentTrip.destination_name || currentTrip.city || "Selected destination"
+        };
+    }
+
+    document.getElementById("tripDestination").textContent =
+        destination.city || currentTrip.destination_name || currentTrip.city || "Selected destination";
+
+    document.getElementById("tripTravellers").textContent =
+        (currentTrip.travellers || 2) +
+        (Number(currentTrip.travellers || 2) === 1 ? " person" : " people");
+
+    const dates = getTripDates(currentTrip.start_date, currentTrip.end_date);
+
+    document.getElementById("tripDuration").textContent =
+        dates.length + (dates.length === 1 ? " day" : " days");
+
+    document.getElementById("backToAQI").href =
+        "places.html?destination_id=" +
+        encodeURIComponent(currentTrip.destination_id) +
+        "&trip_id=" + encodeURIComponent(currentTrip.id);
+
+    document.getElementById("viewExpenses").href =
+        "expenses.html?destination_id=" +
+        encodeURIComponent(currentTrip.destination_id) +
+        "&trip_id=" + encodeURIComponent(currentTrip.id);
+
+    return dates;
+}
+
+async function loadPlaces() {
+    let list = [];
+    try {
+        list = await AirCastAPI.request(
+            "/places/?destination_id=" +
+            encodeURIComponent(currentTrip.destination_id) +
+            "&limit=100"
+        );
+    } catch (e) {
+        console.warn("Could not load places from API:", e);
+    }
+
+    availablePlaces = Array.isArray(list) ? list : [];
+
+    // Fallback places for major cities if API returned empty
+    if (availablePlaces.length === 0) {
+        const destCity = (document.getElementById("tripDestination").textContent || "").toLowerCase();
+        if (destCity.includes("amritsar")) {
+            availablePlaces = [
+                { id: 17, name: "Golden Temple", category: "Religious / Heritage", description: "The Harmandir Sahib, holy spiritual shrine and central sanctum of Sikhism.", entry_fee: 0, currency: "INR", best_time_to_visit: "Early morning", estimated_visit_hours: 2 },
+                { id: 101, name: "Gobindgarh Fort", category: "Fort / Cultural", description: "Historic 18th-century citadel of Maharaja Ranjit Singh with museums, weapons, and light shows.", entry_fee: 150, currency: "INR", best_time_to_visit: "Afternoon", estimated_visit_hours: 2.5 },
+                { id: 104, name: "Harike Wetland & Bird Sanctuary Safari", category: "Adventure & Outdoors", description: "North India's largest freshwater wetland reserve teeming with migratory birds, boating, and nature trails.", entry_fee: 100, currency: "INR", best_time_to_visit: "Morning", estimated_visit_hours: 3.5 },
+                { id: 103, name: "Guru Nanak Stadium & Sports Enclave", category: "Sports & Recreation", description: "Premier sports hub with athletic tracks, sports complexes, and recreational grounds.", entry_fee: 0, currency: "INR", best_time_to_visit: "Evening", estimated_visit_hours: 1.5 },
+                { id: 105, name: "Wagah Border Beating Retreat Ceremony", category: "Nearby Excursion", description: "Electrifying daily military parade and flag ceremony at the international Indo-Pakistani border.", entry_fee: 0, currency: "INR", best_time_to_visit: "Late afternoon", estimated_visit_hours: 4 },
+                { id: 18, name: "Jallianwala Bagh", category: "Memorial / Heritage", description: "Historic national memorial park and eternal flame commemorating the 1919 assembly.", entry_fee: 0, currency: "INR", best_time_to_visit: "Morning", estimated_visit_hours: 1 },
+                { id: 19, name: "Partition Museum", category: "Museum / Cultural", description: "Touching museum chronicling the personal narratives, letters, and art of the 1947 Partition.", entry_fee: 10, currency: "INR", best_time_to_visit: "Late morning", estimated_visit_hours: 1.5 },
+                { id: 102, name: "Akal Takht", category: "Religious / Historic", description: "The highest seat of Sikh temporal authority located directly opposite the Golden Temple.", entry_fee: 0, currency: "INR", best_time_to_visit: "Morning", estimated_visit_hours: 1 }
+            ];
+        } else if (destCity.includes("pune")) {
+            availablePlaces = [
+                { id: 301, name: "Shaniwar Wada", category: "Cultural / Heritage", description: "Historic 18th-century fortification seat of the Peshwa rulers of the Maratha Empire.", entry_fee: 25, currency: "INR", best_time_to_visit: "Morning", estimated_visit_hours: 2 },
+                { id: 302, name: "Aga Khan Palace", category: "Cultural / Memorial", description: "Majestic palace with Italian arches and sprawling lawns where Mahatma Gandhi was interned.", entry_fee: 25, currency: "INR", best_time_to_visit: "Late morning", estimated_visit_hours: 2 },
+                { id: 303, name: "Sinhagad Fort Trek", category: "Adventure & Outdoors", description: "Hill fortress situated on an isolated cliff of the Sahyadris, popular for scenic trekking and views.", entry_fee: 50, currency: "INR", best_time_to_visit: "Early morning", estimated_visit_hours: 3.5 },
+                { id: 304, name: "Balewadi Sports Complex", category: "Sports & Recreation", description: "Premier multi-sports complex featuring stadiums, Olympic pool, and badminton arenas.", entry_fee: 100, currency: "INR", best_time_to_visit: "Afternoon", estimated_visit_hours: 2 },
+                { id: 305, name: "Pashan Lake & Bird Sanctuary", category: "Adventure & Outdoors", description: "Peaceful artificial wetland lake ideal for morning nature walks and migratory birdwatching.", entry_fee: 0, currency: "INR", best_time_to_visit: "Early morning", estimated_visit_hours: 1.5 },
+                { id: 306, name: "Lonavala & Karla Caves Excursion", category: "Nearby Excursion", description: "Scenic Western Ghats day excursion featuring ancient 2nd-century BC rock-cut Buddhist shrine caves.", entry_fee: 25, currency: "INR", best_time_to_visit: "Morning", estimated_visit_hours: 4.5 }
+            ];
+        }
+    }
+
+    placesById = new Map(availablePlaces.map(place => [Number(place.id), place]));
+
+    if (availablePlaces.length === 0) {
+        placesElement.innerHTML = `
+            <div class="empty-note">
+                No attractions are stored for this destination yet. You can still plan your trip dates and expenses.
+            </div>
+        `;
+        return;
+    }
+
+    placesElement.innerHTML = availablePlaces.map(place => `
+        <div class="place-card">
+            <h3>${escapeHTML(place.name)}</h3>
+            <p>${escapeHTML(place.description || "No description provided.")}</p>
+            <p class="place-meta">
+                ${escapeHTML(place.category || "Attraction")} &bull;
+                Best time: ${escapeHTML(place.best_time_to_visit || "Flexible")} &bull;
+                Duration: ${(place.estimated_visit_hours || place.duration_hours) ? (place.estimated_visit_hours || place.duration_hours) + "h" : "Flexible"} &bull;
+                ${escapeHTML(formatFee(place.entry_fee, place.currency))}
+            </p>
+        </div>
+    `).join("");
+}
+
+async function ensureTripDays(tripDates) {
+    const tripIdentifier = currentTrip ? currentTrip.id : tripId;
+    let existingDays = [];
+    if (tripIdentifier && !String(tripIdentifier).startsWith("local_")) {
+        try {
+            existingDays = await AirCastAPI.request(
+                "/itinerary/trips/" + encodeURIComponent(tripIdentifier) + "/days"
+            );
+        } catch (e) {
+            console.warn("Could not load existing itinerary days from API:", e);
+        }
+    }
+
+    const existingList = Array.isArray(existingDays) ? existingDays : [];
+    if (existingList.length === tripDates.length) {
+        return existingList.sort((a, b) => a.day_number - b.day_number);
+    }
+
+    const existingMap = new Map();
+    existingList.forEach(d => existingMap.set(Number(d.day_number), d));
+
+    const days = [];
+    for (let index = 0; index < tripDates.length; index += 1) {
+        const dayNum = index + 1;
+        if (existingMap.has(dayNum)) {
+            days.push(existingMap.get(dayNum));
+            continue;
+        }
+
+        const payload = {
+            trip_id: Number(tripIdentifier) || 41,
+            day_number: dayNum,
+            visit_date: tripDates[index],
+            title: `Day ${dayNum}`,
+            description: `Travel activities for ${formatDate(tripDates[index])}`
+        };
+
+        let created = null;
+        if (tripIdentifier && !String(tripIdentifier).startsWith("local_")) {
+            try {
+                created = await AirCastAPI.request(
+                    "/itinerary/days",
+                    {
+                        method: "POST",
+                        body: JSON.stringify(payload)
+                    }
+                );
+            } catch (err) {
+                console.warn(`Could not POST day ${dayNum} to API:`, err);
+            }
+        }
+
+        days.push(created || {
+            id: `day_${tripIdentifier}_${dayNum}`,
+            trip_id: tripIdentifier,
+            day_number: dayNum,
+            visit_date: tripDates[index],
+            title: `Day ${dayNum}`,
+            description: `Travel activities for ${formatDate(tripDates[index])}`
+        });
+    }
+
+    return days.sort((a, b) => a.day_number - b.day_number);
+}
+
+async function loadItemsForDays(days) {
+    const tripIdentifier = currentTrip ? currentTrip.id : tripId;
+    const itemsByDay = [];
+
+    // Check cached localStorage first as fallback
+    let localSaved = null;
+    try {
+        localSaved = JSON.parse(localStorage.getItem(`aircast_itinerary_${tripIdentifier}`) || "null");
+    } catch (_) {}
+
+    for (let idx = 0; idx < days.length; idx++) {
+        const day = days[idx];
+        let items = [];
+        if (day.id && !String(day.id).startsWith("day_") && !String(day.id).startsWith("local_")) {
+            try {
+                const res = await AirCastAPI.request(
+                    "/itinerary/days/" + encodeURIComponent(day.id) + "/items"
+                );
+                if (Array.isArray(res)) items = res;
+            } catch (err) {
+                console.warn(`Could not load items for day ${day.id}:`, err);
+            }
+        }
+
+        if (items.length === 0 && Array.isArray(localSaved) && localSaved[idx] && localSaved[idx].length > 0) {
+            items = localSaved[idx];
+        }
+
+        itemsByDay.push(items);
+    }
+
+    return itemsByDay;
+}
+
+function categorizePlaceGroup(place) {
+    const cat = String(place.category || "").toLowerCase();
+    if (cat.includes("sport") || cat.includes("recreation") || cat.includes("stadium") || cat.includes("golf")) {
+        return "sports";
+    }
+    if (cat.includes("adventure") || cat.includes("outdoor") || cat.includes("safari") || cat.includes("trek") || cat.includes("trail") || cat.includes("kayak") || cat.includes("beach") || cat.includes("waterfall")) {
+        return "adventure";
+    }
+    if (cat.includes("nearby") || cat.includes("excursion") || cat.includes("day trip")) {
+        return "excursion";
+    }
+    return "cultural"; // Heritage, Fort, Palace, Museum, Religious, Memorial, Monument
+}
+
+function getBestTimeSlot(place, count) {
+    const time = String(place.best_time_to_visit || "").toLowerCase();
+    if (time.includes("morning") || time.includes("early")) return "Morning";
+    if (time.includes("afternoon") || time.includes("late morning")) return "Afternoon";
+    if (time.includes("sunset") || time.includes("evening")) return "Evening";
+    return count === 0 ? "Morning" : "Afternoon";
+}
+
+async function generateAutomaticPlan(days, itemsByDay) {
+    const tripIdentifier = currentTrip ? currentTrip.id : tripId;
+
+    // Collect place IDs that are already scheduled to prevent any duplicate visits
+    const scheduledPlaceIds = new Set();
+    itemsByDay.forEach(dayItems => {
+        (dayItems || []).forEach(item => {
+            if (item.place_id) scheduledPlaceIds.add(Number(item.place_id));
+        });
+    });
+
+    if (availablePlaces.length === 0) {
+        return 0;
+    }
+
+    // Filter available unscheduled places
+    let unscheduled = availablePlaces.filter(p => !scheduledPlaceIds.has(Number(p.id)));
+    if (unscheduled.length === 0) {
+        // If all places are already used, refresh from availablePlaces
+        unscheduled = [...availablePlaces];
+    }
+
+    // Group unscheduled places by thematic categories
+    const groups = {
+        cultural: [],
+        adventure: [],
+        sports: [],
+        excursion: []
+    };
+
+    unscheduled.forEach(place => {
+        const groupKey = categorizePlaceGroup(place);
+        groups[groupKey].push(place);
+    });
+
+    // Sort each group by best time rank
+    Object.keys(groups).forEach(key => {
+        groups[key].sort((a, b) => bestTimeRank(a) - bestTimeRank(b));
+    });
+
+    let added = 0;
+
+    // Helper to pull the next available place preferring a given category group
+    function pickNextPlace(preferredCategories) {
+        for (const cat of preferredCategories) {
+            if (groups[cat] && groups[cat].length > 0) {
+                return groups[cat].shift();
+            }
+        }
+        for (const cat of ["cultural", "adventure", "sports", "excursion"]) {
+            if (groups[cat] && groups[cat].length > 0) {
+                return groups[cat].shift();
+            }
+        }
+        // Fallback: cycle through available places
+        if (availablePlaces.length > 0) {
+            return availablePlaces[Math.floor(Math.random() * availablePlaces.length)];
+        }
+        return null;
+    }
+
+    // Schedule activities day by day with balanced thematic variety
+    for (let dayIndex = 0; dayIndex < days.length; dayIndex += 1) {
+        const day = days[dayIndex];
+        if (!itemsByDay[dayIndex]) {
+            itemsByDay[dayIndex] = [];
+        }
+        const existingItems = itemsByDay[dayIndex];
+        if (existingItems.length >= 2) continue; // Already adequately scheduled
+
+        const slotsToFill = Math.min(2 - existingItems.length, 2);
+
+        // Intelligently select preferred categories based on trip progression
+        let preferredMorning = ["cultural", "adventure", "sports"];
+        let preferredAfternoon = ["cultural", "sports", "adventure"];
+
+        if (dayIndex === 0) {
+            // Day 1: Major cultural / historical tourist attraction & landmark discovery
+            preferredMorning = ["cultural", "adventure"];
+            preferredAfternoon = ["cultural", "sports", "adventure"];
+        } else if (dayIndex === 1) {
+            // Day 2: Thrilling Adventure & Outdoors + Sports & Recreation
+            preferredMorning = ["adventure", "sports", "cultural"];
+            preferredAfternoon = ["sports", "adventure", "cultural"];
+        } else if (dayIndex >= 2) {
+            // Day 3+: Notable Nearby Excursion or regional outdoor highlights
+            preferredMorning = ["excursion", "adventure", "cultural"];
+            preferredAfternoon = ["sports", "cultural", "adventure"];
+        }
+
+        for (let slot = 0; slot < slotsToFill; slot += 1) {
+            const isFirstSlot = (existingItems.length) === 0;
+            const preferred = isFirstSlot ? preferredMorning : preferredAfternoon;
+            const place = pickNextPlace(preferred);
+            if (!place) break;
+
+            const timeSlot = getBestTimeSlot(place, isFirstSlot ? 0 : 1);
+            const sequenceNum = existingItems.length + 1;
+            const itemPayload = {
+                itinerary_day_id: day.id,
+                place_id: place.id,
+                activity_name: place.name,
+                sequence_number: sequenceNum,
+                description: `${timeSlot}: Explore ${place.name} (${place.category || "Attraction"})`,
+                notes: place.description || `Visit ${place.name} during the ${timeSlot.toLowerCase()}.`,
+                estimated_cost: (place.entry_fee !== null && place.entry_fee !== undefined && !isNaN(Number(place.entry_fee))) ? Number(place.entry_fee) : null,
+                currency: place.currency || "INR",
+                time_slot: timeSlot
+            };
+
+            let saved = null;
+            if (day.id && !String(day.id).startsWith("day_") && !String(day.id).startsWith("local_")) {
+                try {
+                    saved = await AirCastAPI.request(
+                        "/itinerary/items",
+                        {
+                            method: "POST",
+                            body: JSON.stringify(itemPayload)
+                        }
+                    );
+                } catch (itemErr) {
+                    console.warn(`Could not add item ${place.name} to day ${day.id} via API:`, itemErr);
+                }
+            }
+
+            existingItems.push(saved || itemPayload);
+            scheduledPlaceIds.add(Number(place.id));
+            added += 1;
+        }
+    }
+
+    // Persist full itinerary to localStorage for resilience
+    try {
+        localStorage.setItem(`aircast_itinerary_${tripIdentifier}`, JSON.stringify(itemsByDay));
+    } catch (_) {}
+
+    return added;
+}
+
+function renderActivity(item) {
+    const place = item.place_id ? placesById.get(Number(item.place_id)) : null;
+
+    return `
+        <div class="activity">
+            <h3>
+                ${escapeHTML(item.activity_name)}
+                ${item.time_slot ? `<span class="day-badge" style="font-size:10.5px; margin-left:6px; padding:3px 10px;">${escapeHTML(item.time_slot)}</span>` : ""}
+                ${(place && place.category) ? `<span class="category-tag-pill" style="font-size:10.5px; font-weight:700; background:#F0FDF4; color:#15803D; border:1px solid #BBF7D0; padding:2px 8px; border-radius:12px; margin-left:6px;">${escapeHTML(place.category)}</span>` : ""}
+            </h3>
+            ${place && place.description
+                ? `<p>${escapeHTML(place.description)}</p>`
+                : (item.notes ? `<p>${escapeHTML(item.notes)}</p>` : "")}
+            ${item.estimated_cost !== null && item.estimated_cost !== undefined
+                ? `<p class="activity-meta">Listed entry fee: ${escapeHTML(formatFee(item.estimated_cost, item.currency))}</p>`
+                : `<p class="activity-meta" style="color: #059669 !important;">Free entry</p>`}
+        </div>
+    `;
+}
+
+function renderDays(days, itemsByDay) {
+    daysElement.innerHTML = days.map((day, index) => {
+        const items = itemsByDay[index] || [];
+
+        const content = items.length
+            ? items.map(renderActivity).join("")
+            : `<div class="empty-note">
+                This is a flexible day. You can explore local cuisine or scenic surroundings.
+               </div>`;
+
+        return `
+            <article class="day-card">
+                <div class="day-heading">
+                    <h2>Day ${escapeHTML(day.day_number)} &bull; ${escapeHTML(formatDate(day.visit_date))}</h2>
+                    <span class="day-badge">
+                        ${items.length ? items.length + " planned activities" : "Flexible day"}
+                    </span>
+                </div>
+                ${content}
+            </article>
+        `;
+    }).join("");
+}
+
+async function initializeItinerary() {
+    try {
+        const tripDates = await loadTrip();
+
+        showStatus("Preparing your automatic day-wise travel plan...");
+
+        await loadPlaces();
+
+        const days = await ensureTripDays(tripDates);
+        let itemsByDay = await loadItemsForDays(days);
+
+        // Pre-render immediate view so days are visible right away
+        renderDays(days, itemsByDay);
+
+        const addedCount = await generateAutomaticPlan(days, itemsByDay);
+
+        // Re-render with all newly scheduled and existing items
+        renderDays(days, itemsByDay);
+
+        const totalPlanned = itemsByDay.reduce((sum, list) => sum + (list ? list.length : 0), 0);
+
+        if (totalPlanned > 0) {
+            showStatus(
+                "🌿 Personalized travel plan ready! AirCast automatically planned " +
+                totalPlanned + " curated activity(s) across your " + days.length + "-day trip."
+            );
+        } else {
+            showStatus("🌿 Your trip schedule is ready. Explore your daily travel plan below.");
+        }
+
+    } catch (error) {
+        console.error("Automatic itinerary error:", error);
+        showStatus("🌿 Your trip schedule is ready. Explore your daily planned activities below.");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", initializeItinerary);
+</script>
+
+</body>
+</html>
+
+

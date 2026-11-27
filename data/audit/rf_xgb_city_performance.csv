@@ -1,0 +1,105 @@
+City,Rows,Model,MAE,RMSE,Category_Accuracy_Pct
+Ahmedabad,146,Persistence,35.699,60.439,69.86
+Ahmedabad,146,Random Forest,43.28,59.794,63.7
+Ahmedabad,146,XGBoost,55.263,66.642,45.89
+Ahmedabad,146,Weighted Ensemble,51.286,63.888,54.79
+Aizawl,109,Persistence,5.211,8.105,91.74
+Aizawl,109,Random Forest,14.345,17.789,83.49
+Aizawl,109,XGBoost,19.428,21.513,79.82
+Aizawl,109,Weighted Ensemble,17.778,19.712,81.65
+Amaravati,183,Persistence,8.858,13.191,73.22
+Amaravati,183,Random Forest,11.928,14.98,66.12
+Amaravati,183,XGBoost,12.184,15.471,63.39
+Amaravati,183,Weighted Ensemble,12.04,15.19,63.93
+Amritsar,171,Persistence,22.404,48.397,70.76
+Amritsar,171,Random Forest,20.123,40.791,69.59
+Amritsar,171,XGBoost,19.344,40.109,69.01
+Amritsar,171,Weighted Ensemble,19.454,40.188,70.18
+Bengaluru,183,Persistence,7.781,10.455,81.97
+Bengaluru,183,Random Forest,7.554,9.979,80.87
+Bengaluru,183,XGBoost,7.966,10.478,79.78
+Bengaluru,183,Weighted Ensemble,7.728,10.231,81.42
+Bhopal,172,Persistence,15.715,23.531,84.3
+Bhopal,172,Random Forest,14.707,22.011,84.3
+Bhopal,172,XGBoost,14.306,21.974,84.88
+Bhopal,172,Weighted Ensemble,14.32,21.894,86.05
+Brajrajnagar,108,Persistence,27.13,35.674,72.22
+Brajrajnagar,108,Random Forest,29.029,36.415,68.52
+Brajrajnagar,108,XGBoost,27.867,35.075,70.37
+Brajrajnagar,108,Weighted Ensemble,28.178,35.254,68.52
+Chandigarh,181,Persistence,12.901,18.556,74.59
+Chandigarh,181,Random Forest,14.798,19.942,66.3
+Chandigarh,181,XGBoost,14.258,19.115,69.06
+Chandigarh,181,Weighted Ensemble,14.333,19.215,67.96
+Chennai,183,Persistence,10.863,17.728,87.98
+Chennai,183,Random Forest,10.862,16.561,88.52
+Chennai,183,XGBoost,10.718,16.301,89.07
+Chennai,183,Weighted Ensemble,10.635,16.269,89.07
+Coimbatore,146,Persistence,6.466,9.146,88.36
+Coimbatore,146,Random Forest,9.451,12.617,78.77
+Coimbatore,146,XGBoost,8.741,11.123,84.25
+Coimbatore,146,Weighted Ensemble,8.823,11.318,82.88
+Delhi,183,Persistence,29.574,39.948,69.95
+Delhi,183,Random Forest,28.638,37.438,68.31
+Delhi,183,XGBoost,28.865,37.678,68.85
+Delhi,183,Weighted Ensemble,28.665,37.451,68.31
+Ernakulam,148,Persistence,6.757,9.866,79.73
+Ernakulam,148,Random Forest,8.012,11.281,72.3
+Ernakulam,148,XGBoost,8.106,12.273,72.97
+Ernakulam,148,Weighted Ensemble,8.007,11.853,72.97
+Gurugram,183,Persistence,26.852,38.342,74.86
+Gurugram,183,Random Forest,27.704,38.157,78.69
+Gurugram,183,XGBoost,28.383,38.092,76.5
+Gurugram,183,Weighted Ensemble,27.903,37.845,77.6
+Guwahati,183,Persistence,31.716,50.85,66.67
+Guwahati,183,Random Forest,33.013,48.487,60.11
+Guwahati,183,XGBoost,34.096,48.831,57.92
+Guwahati,183,Weighted Ensemble,33.559,48.529,57.92
+Hyderabad,183,Persistence,9.087,12.48,87.98
+Hyderabad,183,Random Forest,10.353,13.772,85.79
+Hyderabad,183,XGBoost,11.389,14.879,81.42
+Hyderabad,183,Weighted Ensemble,10.953,14.402,81.42
+Jaipur,183,Persistence,13.235,19.813,81.97
+Jaipur,183,Random Forest,14.208,19.649,80.87
+Jaipur,183,XGBoost,13.197,18.738,83.06
+Jaipur,183,Weighted Ensemble,13.359,18.885,83.06
+Jorapokhar,159,Persistence,25.585,35.997,78.62
+Jorapokhar,159,Random Forest,22.943,31.734,81.76
+Jorapokhar,159,XGBoost,23.966,32.588,78.62
+Jorapokhar,159,Weighted Ensemble,23.579,32.21,81.13
+Kochi,155,Persistence,11.4,22.866,86.45
+Kochi,155,Random Forest,11.686,20.844,87.74
+Kochi,155,XGBoost,11.757,21.561,89.03
+Kochi,155,Weighted Ensemble,11.532,21.217,88.39
+Kolkata,183,Persistence,20.536,31.374,65.03
+Kolkata,183,Random Forest,20.498,30.24,62.84
+Kolkata,183,XGBoost,20.277,29.876,62.84
+Kolkata,183,Weighted Ensemble,20.195,29.801,62.84
+Lucknow,183,Persistence,33.781,45.054,67.21
+Lucknow,183,Random Forest,32.54,42.835,66.67
+Lucknow,183,XGBoost,31.516,41.51,67.21
+Lucknow,183,Weighted Ensemble,31.662,41.726,67.21
+Mumbai,183,Persistence,14.557,23.799,80.87
+Mumbai,183,Random Forest,14.156,21.456,82.51
+Mumbai,183,XGBoost,14.773,22.089,80.33
+Mumbai,183,Weighted Ensemble,14.538,21.791,81.97
+Patna,183,Persistence,23.093,34.464,75.96
+Patna,183,Random Forest,22.79,31.941,79.78
+Patna,183,XGBoost,23.564,32.271,78.14
+Patna,183,Weighted Ensemble,23.1,31.934,78.69
+Shillong,138,Persistence,11.471,15.468,82.61
+Shillong,138,Random Forest,17.738,22.8,67.39
+Shillong,138,XGBoost,14.575,18.499,77.54
+Shillong,138,Weighted Ensemble,15.243,19.213,71.74
+Talcher,144,Persistence,21.167,31.693,77.78
+Talcher,144,Random Forest,23.666,33.877,70.83
+Talcher,144,XGBoost,23.732,34.525,72.92
+Talcher,144,Weighted Ensemble,23.625,34.153,72.22
+Thiruvananthapuram,183,Persistence,7.645,16.843,86.34
+Thiruvananthapuram,183,Random Forest,7.918,15.169,82.51
+Thiruvananthapuram,183,XGBoost,8.42,15.943,82.51
+Thiruvananthapuram,183,Weighted Ensemble,8.176,15.6,83.06
+Visakhapatnam,174,Persistence,18.126,26.143,66.67
+Visakhapatnam,174,Random Forest,18.035,25.276,71.26
+Visakhapatnam,174,XGBoost,17.479,24.792,68.39
+Visakhapatnam,174,Weighted Ensemble,17.528,24.768,70.69

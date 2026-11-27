@@ -1,0 +1,9 @@
+{
+  "RF_Weight": 0.0,
+  "XGB_Weight": 1.0,
+  "Validation_Ensemble_MAE": 39.922,
+  "Validation_Persistence_MAE": 48.216,
+  "Ensemble_Beats_Persistence": true,
+  "Selection_Period": "2019",
+  "Test_Period": "2020-01-01 to 2020-07-01"
+}

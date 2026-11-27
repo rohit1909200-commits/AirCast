@@ -1,0 +1,13 @@
+pollutant,extreme_missing,extreme_missing_pct,normal_missing_pct
+PM2.5,7,1.29,2.76
+PM10,391,72.01,27.54
+NO,0,0.0,1.59
+NO2,1,0.18,1.6
+NOx,22,4.05,7.55
+NH3,473,87.11,24.94
+CO,9,1.66,1.79
+SO2,8,1.47,2.46
+O3,30,5.52,3.2
+Benzene,17,3.13,14.47
+Toluene,24,4.42,23.87
+Xylene,81,14.92,62.91

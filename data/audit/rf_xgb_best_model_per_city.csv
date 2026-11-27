@@ -1,0 +1,27 @@
+City,Best_Model_By_MAE,MAE,RMSE,Category_Accuracy_Pct
+Ahmedabad,Persistence,35.699,60.439,69.86
+Aizawl,Persistence,5.211,8.105,91.74
+Amaravati,Persistence,8.858,13.191,73.22
+Amritsar,XGBoost,19.344,40.109,69.01
+Bengaluru,Random Forest,7.554,9.979,80.87
+Bhopal,XGBoost,14.306,21.974,84.88
+Brajrajnagar,Persistence,27.13,35.674,72.22
+Chandigarh,Persistence,12.901,18.556,74.59
+Chennai,Weighted Ensemble,10.635,16.269,89.07
+Coimbatore,Persistence,6.466,9.146,88.36
+Delhi,Random Forest,28.638,37.438,68.31
+Ernakulam,Persistence,6.757,9.866,79.73
+Gurugram,Persistence,26.852,38.342,74.86
+Guwahati,Persistence,31.716,50.85,66.67
+Hyderabad,Persistence,9.087,12.48,87.98
+Jaipur,XGBoost,13.197,18.738,83.06
+Jorapokhar,Random Forest,22.943,31.734,81.76
+Kochi,Persistence,11.4,22.866,86.45
+Kolkata,Weighted Ensemble,20.195,29.801,62.84
+Lucknow,XGBoost,31.516,41.51,67.21
+Mumbai,Random Forest,14.156,21.456,82.51
+Patna,Random Forest,22.79,31.941,79.78
+Shillong,Persistence,11.471,15.468,82.61
+Talcher,Persistence,21.167,31.693,77.78
+Thiruvananthapuram,Persistence,7.645,16.843,86.34
+Visakhapatnam,XGBoost,17.479,24.792,68.39

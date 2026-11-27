@@ -1,0 +1,6 @@
+Model,Evaluation,Rows,MAE,RMSE,R2,Category_Accuracy_Pct
+Original XGBoost,All validation rows,6915,24.348,37.428,0.847,70.24
+Weather XGBoost,All validation rows,6915,23.158,35.075,0.8656,70.86
+Previous-day baseline,Common validation rows,6741,23.93,38.735,0.8249,70.79
+Original XGBoost,Common validation rows,6741,23.846,36.772,0.8422,70.85
+Weather XGBoost,Common validation rows,6741,22.629,34.382,0.8621,71.46

@@ -1,0 +1,683 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Expenses | AirCast</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background-color: var(--surface-bg) !important;
+            color: var(--text-primary) !important;
+            font-family: 'DM Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .page-section {
+            max-width: 1100px;
+            margin: 45px auto 70px;
+            padding: 0 24px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--primary-cta);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .page-heading h1 {
+            color: var(--brand-dark);
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .page-heading p {
+            color: var(--text-secondary);
+            margin-top: 6px;
+            font-size: 15px;
+        }
+
+        .budget-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .budget-card, .expense-section {
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+        }
+
+        .budget-card p {
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .budget-card h2 {
+            color: var(--primary-cta);
+            font-family: 'Manrope', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .expense-section {
+            margin-bottom: 25px;
+        }
+
+        .expense-section h2 {
+            color: var(--brand-dark);
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .expense-section p {
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            margin-bottom: 16px;
+        }
+
+        .expense-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .expense-form label {
+            display: block;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .expense-form input,
+        .expense-form select {
+            width: 100%;
+            padding: 12px 14px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font: inherit;
+            outline: none;
+        }
+
+        .expense-form input:focus,
+        .expense-form select:focus {
+            border-color: var(--primary-cta);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .expense-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .expense-row:last-child {
+            border-bottom: none;
+        }
+
+        .expense-details strong {
+            color: var(--brand-dark);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .expense-details small {
+            display: block;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-size: 12.5px;
+        }
+
+        .expense-amount strong {
+            color: var(--primary-cta);
+            font-size: 16px;
+            font-weight: 800;
+            display: block;
+        }
+
+        .expense-amount small {
+            color: var(--text-muted);
+            font-size: 11.5px;
+        }
+
+        .delete-btn {
+            margin-top: 6px;
+            border: 1px solid #FECDD3;
+            background: #FEF2F2;
+            color: #B91C1C;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .delete-btn:hover {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .status-message {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: none;
+            font-weight: 600;
+            font-size: 13.5px;
+        }
+
+        .status-message.error {
+            display: block;
+            background: #FEF2F2;
+            border: 1px solid #FECDD3;
+            color: #B91C1C;
+        }
+
+        .status-message.success {
+            display: block;
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            color: #15803D;
+        }
+
+        .page-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 35px 0 0;
+            padding-top: 20px;
+            border-top: 1px solid var(--nature-border);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--nature-border);
+            color: #f8fafc;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background: #173426;
+            border-color: #24523d;
+            color: var(--nature-cyan);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #0ea5e9);
+            color: #ffffff !important;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 16px rgba(2, 132, 199, 0.4);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.55);
+        }
+
+        .empty-message {
+            color: var(--nature-muted);
+            padding: 14px 0;
+            font-size: 13.5px;
+        }
+
+        @media (max-width: 600px) {
+            .expense-form { grid-template-columns: 1fr; }
+            .full-width { grid-column: auto; }
+            .expense-row { align-items: flex-start; }
+            .page-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar modern-navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+        </span>
+        <span class="logo-text"><span class="logo-air">Air</span><span class="logo-cast">Cast</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html" class="nav-item">Discover</a>
+        <a href="dashboard.html" class="nav-item">My Trips</a>
+        <a href="aqi.html" class="nav-item">Air Insights</a>
+        <a href="planner.html" class="nav-item">Planner</a>
+    </nav>
+    <div class="nav-actions"></div>
+</header>
+
+<main class="page-section">
+
+    <div class="page-heading">
+        <span class="eyebrow">BUDGET & EXPENSES</span>
+        <h1>Manage Trip Expenses</h1>
+        <p id="tripInfo">Loading your trip details...</p>
+    </div>
+
+    <div id="statusMessage" class="status-message"></div>
+
+    <section class="budget-grid">
+        <article class="budget-card">
+            <p>Total Budget</p>
+            <h2 id="totalBudget">₹0</h2>
+        </article>
+
+        <article class="budget-card">
+            <p>Estimated Expenses</p>
+            <h2 id="estimatedTotal">₹0</h2>
+        </article>
+
+        <article class="budget-card">
+            <p>Actual Expenses</p>
+            <h2 id="actualTotal">₹0</h2>
+        </article>
+
+        <article class="budget-card">
+            <p>Remaining Budget</p>
+            <h2 id="remainingBudget">₹0</h2>
+        </article>
+    </section>
+
+    <section class="expense-section">
+        <h2>Automatic Expense Estimates</h2>
+        <p>Generate approximate expenses using your travel style and selected categories.</p>
+        <button type="button" id="generateEstimatesBtn" class="btn btn-primary">
+            Generate Expense Estimates
+        </button>
+    </section>
+
+    <section class="expense-section">
+        <h2>Add an Expense</h2>
+
+        <form id="expenseForm" class="expense-form">
+
+            <div>
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select category</option>
+                    <option value="Accommodation">Accommodation</option>
+                    <option value="Food and Dining">Food and Dining</option>
+                    <option value="Transportation">Transportation</option>
+                    <option value="Sightseeing and Activities">Sightseeing and Activities</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="expenseDate">Expense Date</label>
+                <input type="date" id="expenseDate">
+            </div>
+
+            <div class="full-width">
+                <label for="description">Description</label>
+                <input type="text" id="description"
+                       placeholder="Example: Hotel booking">
+            </div>
+
+            <div>
+                <label for="estimatedAmount">Estimated Amount (₹)</label>
+                <input type="number" id="estimatedAmount"
+                       min="0" step="0.01" required>
+            </div>
+
+            <div>
+                <label for="actualAmount">Actual Amount (₹)</label>
+                <input type="number" id="actualAmount"
+                       min="0" step="0.01"
+                       placeholder="Optional">
+            </div>
+
+            <div class="full-width">
+                <button type="submit" class="btn btn-primary">
+                    Save Expense
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <section class="expense-section">
+        <h2>Expense Breakdown</h2>
+        <div id="expenseBreakdown">
+            <p class="empty-message">Loading expenses...</p>
+        </div>
+    </section>
+
+    <section class="expense-section">
+        <h2>Saved Expenses</h2>
+        <div id="expenseList">
+            <p class="empty-message">Loading expenses...</p>
+        </div>
+    </section>
+
+    <div class="page-actions">
+        <a id="backAccommodation" href="itinerary.html"
+           class="btn btn-outline">&larr; Back to Itinerary</a>
+
+        <a href="dashboard.html" class="btn btn-primary">
+            View My Trips &rarr;
+        </a>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 AirCast. Travel smarter. Breathe better.</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/navbar.js"></script>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const tripId = params.get("trip_id");
+const destinationId = params.get("destination_id");
+
+const statusBox = document.getElementById("statusMessage");
+
+let currentTrip = null;
+let expenses = [];
+
+function showMessage(message, type = "error") {
+    statusBox.textContent = message;
+    statusBox.className = "status-message " + type;
+}
+
+function formatMoney(amount) {
+    return "₹" + Number(amount || 0).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+async function loadExpenses() {
+    const [summary, expenseData] = await Promise.all([
+        AirCastAPI.request("/expenses/trips/" + tripId + "/summary"),
+        AirCastAPI.request("/expenses/trips/" + tripId)
+    ]);
+
+    expenses = expenseData;
+
+    document.getElementById("totalBudget").textContent =
+        formatMoney(currentTrip.budget);
+
+    document.getElementById("estimatedTotal").textContent =
+        formatMoney(summary.total_estimated);
+
+    document.getElementById("actualTotal").textContent =
+        formatMoney(summary.total_actual);
+
+    document.getElementById("remainingBudget").textContent =
+        formatMoney(summary.remaining_budget);
+
+    renderExpenses();
+}
+
+function renderExpenses() {
+    const list = document.getElementById("expenseList");
+    const breakdown = document.getElementById("expenseBreakdown");
+
+    if (expenses.length === 0) {
+        list.innerHTML =
+            '<p class="empty-message">No expenses added yet. Add your first expense above.</p>';
+
+        breakdown.innerHTML =
+            '<p class="empty-message">Your expense breakdown will appear here.</p>';
+
+        return;
+    }
+
+    list.innerHTML = expenses.map(expense => `
+        <div class="expense-row">
+            <div class="expense-details">
+                <strong>${escapeHtml(expense.category)}</strong>
+                <small>${escapeHtml(expense.description || "No description")}</small>
+                <small>
+                    ${expense.expense_date
+                        ? escapeHtml(expense.expense_date.substring(0, 10))
+                        : "Date not specified"}
+                </small>
+            </div>
+
+            <div class="expense-amount">
+                <strong>${formatMoney(expense.estimated_amount)}</strong>
+                <small>Actual: ${expense.actual_amount === null
+                    ? "Not entered"
+                    : formatMoney(expense.actual_amount)}</small>
+                <button class="delete-btn"
+                    onclick="deleteExpense(${Number(expense.id)})">
+                    Delete
+                </button>
+            </div>
+        </div>
+    `).join("");
+
+    const categories = {};
+
+    expenses.forEach(expense => {
+        const category = expense.category;
+
+        if (!categories[category]) {
+            categories[category] = {
+                estimated: 0,
+                actual: 0
+            };
+        }
+
+        categories[category].estimated +=
+            Number(expense.estimated_amount || 0);
+
+        categories[category].actual +=
+            Number(expense.actual_amount || 0);
+    });
+
+    breakdown.innerHTML = Object.entries(categories).map(
+        ([category, amounts]) => `
+            <div class="expense-row">
+                <div class="expense-details">
+                    <strong>${escapeHtml(category)}</strong>
+                    <small>Estimated: ${formatMoney(amounts.estimated)}</small>
+                </div>
+                <div class="expense-amount">
+                    <strong>${formatMoney(amounts.actual)}</strong>
+                    <small>Actual spending</small>
+                </div>
+            </div>
+        `
+    ).join("");
+}
+
+async function deleteExpense(expenseId) {
+    if (!confirm("Are you sure you want to delete this expense?")) {
+        return;
+    }
+
+    try {
+        await AirCastAPI.request("/expenses/" + expenseId, {
+            method: "DELETE"
+        });
+
+        await loadExpenses();
+        showMessage("Expense deleted successfully.", "success");
+
+    } catch (error) {
+        showMessage(error.message);
+    }
+}
+
+document.getElementById("expenseForm").addEventListener(
+    "submit",
+    async function(event) {
+        event.preventDefault();
+
+        const category = document.getElementById("category").value;
+        const description = document.getElementById("description").value.trim();
+        const estimatedAmount = document.getElementById("estimatedAmount").value;
+        const actualAmount = document.getElementById("actualAmount").value;
+        const expenseDate = document.getElementById("expenseDate").value;
+
+        const expenseData = {
+            trip_id: Number(tripId),
+            category: category,
+            description: description || null,
+            estimated_amount: Number(estimatedAmount),
+            actual_amount: actualAmount === ""
+                ? null
+                : Number(actualAmount),
+            currency: "INR"
+        };
+
+        if (expenseDate) {
+            expenseData.expense_date = expenseDate + "T00:00:00";
+        }
+
+        try {
+            await AirCastAPI.request("/expenses/", {
+                method: "POST",
+                body: JSON.stringify(expenseData)
+            });
+
+            this.reset();
+            await loadExpenses();
+
+            showMessage("Expense saved successfully.", "success");
+
+        } catch (error) {
+            showMessage(error.message);
+        }
+    }
+);
+
+document.getElementById("generateEstimatesBtn").addEventListener(
+    "click",
+    async function () {
+        const button = this;
+        button.disabled = true;
+        button.textContent = "Generating...";
+
+        try {
+            await AirCastAPI.request(
+                "/expenses/trips/" + tripId + "/generate-estimates",
+                { method: "POST" }
+            );
+
+            await loadExpenses();
+            showMessage("Expense estimates generated successfully.", "success");
+        } catch (error) {
+            showMessage(error.message);
+        } finally {
+            button.disabled = false;
+            button.textContent = "Generate Expense Estimates";
+        }
+    }
+);
+
+async function initializePage() {
+    if (typeof AirCastAPI === "undefined") {
+        showMessage("API helper could not be loaded.");
+        return;
+    }
+
+    if (!AirCastAPI.getToken()) {
+        showMessage("Please log in to view your trip expenses.");
+        return;
+    }
+
+    if (!tripId || !Number.isInteger(Number(tripId)) ||
+        Number(tripId) <= 0) {
+        showMessage("Trip ID is missing. Please open expenses from your itinerary or dashboard.");
+        return;
+    }
+
+    try {
+        currentTrip = await AirCastAPI.request("/trips/" + tripId);
+
+        if (destinationId &&
+            Number(destinationId) !== Number(currentTrip.destination_id)) {
+            showMessage("The destination does not match this trip.");
+            return;
+        }
+
+        document.getElementById("tripInfo").textContent =
+            "Trip budget and expenses for your selected trip.";
+
+        document.getElementById("backAccommodation").href =
+            "itinerary.html?destination_id=" +
+            encodeURIComponent(currentTrip.destination_id) +
+            "&trip_id=" + encodeURIComponent(currentTrip.id);
+
+        await loadExpenses();
+
+    } catch (error) {
+        showMessage(error.message);
+        document.getElementById("tripInfo").textContent =
+            "Unable to load trip details.";
+    }
+}
+
+initializePage();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | AirCast</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background-color: var(--surface-bg) !important;
+            color: var(--text-primary) !important;
+            font-family: 'DM Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            background: var(--surface-bg);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 40px;
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .auth-logo {
+            display: block;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .auth-card h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+            font-weight: 800;
+            text-align: center;
+            color: var(--brand-dark);
+        }
+
+        .auth-subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 14px;
+            margin: 8px 0 25px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--brand-dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font: inherit;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-cta);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .auth-submit {
+            width: 100%;
+            border: none;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        .auth-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            display: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-message.success {
+            display: block;
+            background: #eaf7ee;
+            color: #216b3b;
+        }
+
+        .form-message.error {
+            display: block;
+            background: #fff0f0;
+            color: #a32929;
+        }
+
+        .auth-footer {
+            margin-top: 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .back-home {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="auth-page">
+        <section class="auth-card">
+
+            <a href="index.html" class="logo auth-logo" style="justify-content: center;">
+                <span class="logo-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                    </svg>
+                </span>
+                <span class="logo-text"><span class="logo-air">Air</span><span class="logo-cast">Cast</span></span>
+            </a>
+
+            <h1>Create your account</h1>
+
+            <p class="auth-subtitle">
+                Start planning smarter and healthier journeys.
+            </p>
+
+            <div id="formMessage" class="form-message" role="alert"></div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="fullName">Full name</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        minlength="2"
+                        maxlength="120"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        maxlength="128"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirm_password"
+                        placeholder="Enter your password again"
+                        autocomplete="new-password"
+                        minlength="8"
+                        maxlength="128"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="registerButton"
+                    class="btn btn-primary auth-submit">
+                    Create Account →
+                </button>
+
+            </form>
+
+            <p class="auth-footer">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+            <a href="index.html" class="back-home">
+                ← Back to homepage
+            </a>
+
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+<script src="js/navbar.js"></script>
+
+    <script>
+        const registerForm = document.getElementById("registerForm");
+        const registerButton = document.getElementById("registerButton");
+        const formMessage = document.getElementById("formMessage");
+
+        function showMessage(message, type) {
+            formMessage.textContent = message;
+            formMessage.className = "form-message " + type;
+        }
+
+        registerForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const fullName = document.getElementById("fullName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                showMessage("Passwords do not match.", "error");
+                return;
+            }
+
+            if (password.length < 8) {
+                showMessage("Password must contain at least 8 characters.", "error");
+                return;
+            }
+
+            registerButton.disabled = true;
+            registerButton.textContent = "Creating account...";
+
+            try {
+                const user = await AirCastAPI.register({
+                    full_name: fullName,
+                    email: email,
+                    password: password
+                });
+
+                showMessage(
+                    "Account created successfully! Redirecting to login...",
+                    "success"
+                );
+
+                registerForm.reset();
+
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1800);
+
+            } catch (error) {
+                showMessage(
+                    error.message || "Registration failed. Please try again.",
+                    "error"
+                );
+
+                registerButton.disabled = false;
+                registerButton.textContent = "Create Account →";
+            }
+        });
+    </script>
+
+</body>
+</html>

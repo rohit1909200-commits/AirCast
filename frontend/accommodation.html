@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>Accommodation | AirCast</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --nature-bg: #0c1913;
+            --nature-surface: #11231a;
+            --nature-surface-header: #173426;
+            --nature-border: #1a382a;
+            --nature-text: #f8fafc;
+            --nature-muted: #94a3b8;
+            --nature-cyan: #38bdf8;
+            --nature-emerald: #10b981;
+        }
+
+        body {
+            background-color: var(--nature-bg) !important;
+            color: var(--nature-text) !important;
+            font-family: 'DM Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar.modern-navbar {
+            background: rgba(15, 34, 26, 0.95) !important;
+            border-bottom: 1px solid var(--nature-border) !important;
+        }
+
+        .page-section {
+            max-width: 1100px;
+            margin: 45px auto 70px;
+            padding: 0 24px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--nature-emerald);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .page-heading h1 {
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .page-heading p {
+            color: var(--nature-muted);
+            line-height: 1.7;
+        }
+
+        .info-banner {
+            background: #132c20;
+            border: 1px solid #1f4533;
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 30px;
+            color: #a7f3d0;
+            line-height: 1.6;
+            font-size: 13.5px;
+        }
+
+        .stay-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .stay-card {
+            background: var(--nature-surface);
+            border: 1px solid var(--nature-border);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            transition: all 0.25s ease;
+        }
+
+        .stay-card:hover {
+            transform: translateY(-4px);
+            border-color: #24523d;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .stay-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .stay-card h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .stay-card p {
+            color: var(--nature-muted);
+            line-height: 1.6;
+            font-size: 13.5px;
+            margin-bottom: 12px;
+        }
+
+        .stay-price {
+            color: var(--nature-cyan) !important;
+            font-weight: 700;
+            margin-top: 15px;
+            font-size: 15px;
+        }
+
+        .stay-status {
+            display: inline-block;
+            background: #173426;
+            border: 1px solid #1a382a;
+            color: #38bdf8;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .stay-card a {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--nature-emerald);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .page-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid var(--nature-border);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--nature-border);
+            color: #f8fafc;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background: #173426;
+            border-color: #24523d;
+            color: var(--nature-cyan);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #0ea5e9);
+            color: #ffffff !important;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 16px rgba(2, 132, 199, 0.4);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.55);
+        }
+
+        .message {
+            text-align: center;
+            padding: 25px;
+            color: var(--nature-muted);
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 600px) {
+            .page-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar modern-navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+        </span>
+        <span class="logo-text"><span class="logo-air">Air</span><span class="logo-cast">Cast</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html" class="nav-item">Discover</a>
+        <a href="dashboard.html" class="nav-item">My Trips</a>
+        <a href="aqi.html" class="nav-item">Air Insights</a>
+        <a href="planner.html" class="nav-item">Planner</a>
+    </nav>
+    <div class="nav-actions"></div>
+</header>
+
+<main class="page-section">
+
+    <div class="page-heading">
+        <h1>Find your place to stay.</h1>
+        <p>Explore accommodation options available for your destination.</p>
+    </div>
+
+    <div class="info-banner" id="destinationInfo">
+        Loading accommodation options...
+    </div>
+
+    <div class="stay-grid" id="stayGrid">
+        <p class="message">Loading accommodations...</p>
+    </div>
+
+    <div class="page-actions">
+        <a id="backPlaces" href="places.html" class="btn btn-outline">
+            Back to Places
+        </a>
+
+        <a id="viewExpenses" href="expenses.html" class="btn btn-primary">
+            View Trip Expenses
+        </a>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 AirCast. Travel smarter. Breathe better.</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/navbar.js"></script>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    const destinationId = params.get("destination_id");
+    const tripId = params.get("trip_id");
+
+    const stayGrid = document.getElementById("stayGrid");
+    const destinationInfo = document.getElementById("destinationInfo");
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]);
+    }
+
+    function formatPrice(price, currency) {
+        if (price === null || price === undefined) {
+            return "Price not available";
+        }
+
+        return new Intl.NumberFormat("en-IN", {
+            style: "currency",
+            currency: currency || "INR",
+            maximumFractionDigits: 2
+        }).format(Number(price)) + " per night";
+    }
+
+    function getIcon(type) {
+        const value = (type || "").toLowerCase();
+
+        if (value.includes("hotel")) return "🏨";
+        if (value.includes("resort")) return "🌴";
+        if (value.includes("guest")) return "🏡";
+        if (value.includes("hostel")) return "🛏️";
+        if (value.includes("homestay")) return "🏠";
+
+        return "🏨";
+    }
+
+    function createAccommodationCard(item) {
+        const bookingLink = item.booking_url
+            ? `<p><a href="${escapeHTML(item.booking_url)}"
+                    target="_blank" rel="noopener noreferrer">
+                    Visit Booking Website
+               </a></p>`
+            : "";
+
+        const rating = item.rating !== null && item.rating !== undefined
+            ? `<p><strong>Rating:</strong> ${escapeHTML(item.rating)} / 5</p>`
+            : "";
+
+        const address = item.address
+            ? `<p><strong>Address:</strong> ${escapeHTML(item.address)}</p>`
+            : "";
+
+        const description = item.description
+            ? escapeHTML(item.description)
+            : "Accommodation option available for this destination.";
+
+        const contact = item.contact_number
+            ? `<p><strong>Contact:</strong> ${escapeHTML(item.contact_number)}</p>`
+            : "";
+
+        return `
+            <article class="stay-card">
+                <div class="stay-icon">${getIcon(item.accommodation_type)}</div>
+
+                <h2>${escapeHTML(item.name)}</h2>
+
+                <p><strong>Type:</strong>
+                    ${escapeHTML(item.accommodation_type)}
+                </p>
+
+                <p>${description}</p>
+
+                ${address}
+                ${rating}
+                ${contact}
+
+                <p class="stay-price">
+                    ${formatPrice(item.price_per_night, item.currency)}
+                </p>
+
+                ${bookingLink}
+
+                <span class="stay-status">Available in AirCast database</span>
+            </article>
+        `;
+    }
+
+    async function loadAccommodations() {
+        if (!destinationId || !Number.isInteger(Number(destinationId)) ||
+            Number(destinationId) <= 0) {
+
+            destinationInfo.textContent =
+                "Destination information is missing. Please open this page from your trip.";
+
+            stayGrid.innerHTML =
+                '<p class="message">No destination selected.</p>';
+
+            return;
+        }
+
+        try {
+            destinationInfo.textContent =
+                "Showing accommodation options for your selected destination.";
+
+            const accommodations = await AirCastAPI.request(
+                "/accommodations/?destination_id=" +
+                encodeURIComponent(destinationId)
+            );
+
+            if (!accommodations || accommodations.length === 0) {
+                stayGrid.innerHTML = `
+                    <p class="message">
+                        No accommodation records are currently available
+                        for this destination.
+                    </p>
+                `;
+                return;
+            }
+
+            stayGrid.innerHTML = accommodations
+                .map(createAccommodationCard)
+                .join("");
+
+        } catch (error) {
+            destinationInfo.textContent =
+                "Unable to load accommodation options.";
+
+            stayGrid.innerHTML = `
+                <p class="message">
+                    ${escapeHTML(error.message)}
+                </p>
+            `;
+        }
+    }
+
+    const query = new URLSearchParams();
+
+    if (destinationId) {
+        query.set("destination_id", destinationId);
+    }
+
+    if (tripId) {
+        query.set("trip_id", tripId);
+    }
+
+    const queryString = query.toString()
+        ? "?" + query.toString()
+        : "";
+
+    document.getElementById("backPlaces").href =
+        "places.html" + queryString;
+
+    document.getElementById("viewExpenses").href =
+        "expenses.html" + queryString;
+
+    loadAccommodations();
+</script>
+
+</body>
+</html>
