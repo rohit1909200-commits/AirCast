@@ -1,0 +1,14 @@
+
+{
+  "name": "aircast",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "frontend": "echo Frontend: http://127.0.0.1:5500/ && python -m http.server 5500 --directory frontend",
+    "backend": "echo Backend: http://127.0.0.1:8000/ && python -m uvicorn backend.main:app --reload",
+    "dev": "concurrently -k \"npm:frontend\" \"npm:backend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
