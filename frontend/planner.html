@@ -1732,8 +1732,8 @@
         <p class="copyright">© 2026 AirCast. All rights reserved.</p>
     </footer>
 
-    <script src="js/api.js"></script>
-    <script src="js/navbar.js"></script>
+    <script src="js/api.js?v=2"></script>
+    <script src="js/navbar.js?v=2"></script>
 
     <script>
         // High-Resolution City Monument Landmark Photography
@@ -2477,9 +2477,17 @@
                 }
             }
 
+            let currentUser = null;
+            if (AirCastAPI.getToken()) {
+                try {
+                    currentUser = await AirCastAPI.getCurrentUser();
+                } catch (_) {}
+            }
+
             const tripId = trip ? trip.id : ("local_" + Date.now());
             const tripRecord = {
                 id: tripId,
+                user_id: trip?.user_id ?? currentUser?.id ?? null,
                 destination_id: selectedDestination.id,
                 destination_name: selectedDestination.city,
                 city: selectedDestination.city,
@@ -2496,13 +2504,12 @@
                 created_at: new Date().toISOString()
             };
 
-            // Unify with localStorage under 'aircast_saved_trips'
+            // Save to user-scoped localStorage so trips never leak between accounts
             try {
-                let stored = JSON.parse(localStorage.getItem("aircast_saved_trips") || "[]");
-                if (!Array.isArray(stored)) stored = [];
+                let stored = AirCastAPI.getSavedTrips(currentUser);
                 stored = stored.filter(t => String(t.id) !== String(tripRecord.id) && !(String(t.destination_id) === String(tripRecord.destination_id) && t.start_date === tripRecord.start_date));
                 stored.unshift(tripRecord);
-                localStorage.setItem("aircast_saved_trips", JSON.stringify(stored));
+                AirCastAPI.setSavedTrips(stored, currentUser);
             } catch (lsErr) {
                 console.warn("localStorage persistence error:", lsErr);
             }

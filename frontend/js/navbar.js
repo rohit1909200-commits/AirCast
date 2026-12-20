@@ -67,11 +67,6 @@ async function initAirCastNavbar() {
         let user = null;
         if (typeof AirCastAPI !== "undefined") {
             user = await AirCastAPI.getCurrentUser();
-        } else {
-            const res = await fetch("http://127.0.0.1:8000/api/auth/me", {
-                headers: { "Authorization": `Bearer ${token}` }
-            });
-            if (res.ok) user = await res.json();
         }
 
         if (!user) throw new Error("No user returned");
@@ -98,7 +93,7 @@ async function initAirCastNavbar() {
                         <div class="dropdown-user-details">
                             <strong class="dropdown-user-name">${escapeHtml(user.full_name || displayName)}</strong>
                             <span class="dropdown-user-email">${escapeHtml(user.email)}</span>
-                            ${user.city ? `<span class="dropdown-user-city" style="font-size: 11px; color: #10b981; font-weight: 700; margin-top: 3px;">📍 ${escapeHtml(user.city)}</span>` : ""}
+                            ${user.city ? `<span class="dropdown-user-city" style="font-size: 11px; color: #10b981; font-weight: 700; margin-top: 3px;">\u{1F4CD} ${escapeHtml(user.city)}</span>` : ""}
                         </div>
                     </div>
 

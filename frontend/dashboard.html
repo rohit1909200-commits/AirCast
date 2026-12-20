@@ -353,8 +353,8 @@
     <p>&copy; 2026 AirCast. Travel smarter. Breathe better.</p>
 </footer>
 
-<script src="js/api.js"></script>
-<script src="js/navbar.js"></script>
+<script src="js/api.js?v=2"></script>
+<script src="js/navbar.js?v=2"></script>
 
 <script>
     const pageMessage = document.getElementById("pageMessage");
@@ -411,6 +411,41 @@
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#039;");
+    }
+
+    function readScopedLocalTrips(user) {
+        if (typeof AirCastAPI.getSavedTrips === "function") {
+            return AirCastAPI.getSavedTrips(user);
+        }
+        const key = (user && user.id !== undefined && user.id !== null)
+            ? `aircast_saved_trips_user_${user.id}`
+            : "aircast_saved_trips_guest";
+        try {
+            const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+            if (!Array.isArray(parsed)) return [];
+            if (user && user.id !== undefined && user.id !== null) {
+                return parsed.filter(
+                    t => t && (t.user_id === undefined || t.user_id === null || String(t.user_id) === String(user.id))
+                );
+            }
+            return parsed;
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function writeScopedLocalTrips(trips, user) {
+        if (typeof AirCastAPI.setSavedTrips === "function") {
+            AirCastAPI.setSavedTrips(trips, user);
+            return;
+        }
+        const key = (user && user.id !== undefined && user.id !== null)
+            ? `aircast_saved_trips_user_${user.id}`
+            : "aircast_saved_trips_guest";
+        try {
+            localStorage.setItem(key, JSON.stringify(Array.isArray(trips) ? trips : []));
+            localStorage.removeItem("aircast_saved_trips");
+        } catch (_) {}
     }
 
     function createTripCard(trip, destinationMap) {
@@ -476,11 +511,12 @@
             deleteButton.textContent = "Deleting...";
 
             try {
-                // 1. Remove from localStorage
+                // 1. Remove from current user's scoped localStorage
                 try {
-                    let stored = JSON.parse(localStorage.getItem("aircast_saved_trips") || "[]");
+                    const userForKey = await (AirCastAPI.getToken() ? AirCastAPI.getCurrentUser().catch(() => null) : null);
+                    let stored = readScopedLocalTrips(userForKey);
                     stored = stored.filter(t => String(t.id) !== String(trip.id));
-                    localStorage.setItem("aircast_saved_trips", JSON.stringify(stored));
+                    writeScopedLocalTrips(stored, userForKey);
                 } catch (_) {}
 
                 // 2. Remove from backend if authenticated
@@ -521,43 +557,57 @@
 
     async function loadDashboard() {
         const token = AirCastAPI.getToken();
-
-        // 1. Read trips from unified localStorage
+        let currentUser = null;
         let localTrips = [];
-        try {
-            localTrips = JSON.parse(localStorage.getItem("aircast_saved_trips") || "[]");
-            if (!Array.isArray(localTrips)) localTrips = [];
-        } catch (_) {
-            localTrips = [];
-        }
+        let destinationMap = new Map();
 
-        // Redirect to login only if user has no token AND no saved local trips
-        if (!token && localTrips.length === 0) {
-            window.location.replace("login.html");
-            return;
-        }
+        // Remove legacy shared key so previous users' trips never leak into a new account
+        try {
+            localStorage.removeItem("aircast_saved_trips");
+        } catch (_) {}
 
         try {
-            // Load user profile safely
+            // Load user profile first so localStorage trips are strictly scoped to this user
             if (token) {
                 try {
-                    const user = await AirCastAPI.getCurrentUser();
-                    welcomeMessage.textContent = "Welcome, " + (user.full_name || "Traveler") + "!";
+                    currentUser = await AirCastAPI.getCurrentUser(true);
+                    welcomeMessage.textContent = "Welcome, " + (currentUser.full_name || "Traveler") + "!";
                 } catch (userError) {
                     console.warn("Could not load user profile:", userError);
+                    if (
+                        userError.message.toLowerCase().includes("token") ||
+                        userError.message.toLowerCase().includes("credential") ||
+                        userError.message.toLowerCase().includes("unauthorized") ||
+                        userError.message.toLowerCase().includes("401")
+                    ) {
+                        AirCastAPI.clearToken();
+                        window.location.replace("login.html");
+                        return;
+                    }
                     welcomeMessage.textContent = "Welcome to your AirCast Dashboard!";
                 }
             } else {
                 welcomeMessage.textContent = "Welcome, Traveler! (Saved Trips)";
             }
 
+            // Read ONLY this user's saved trips (or guest trips when logged out)
+            localTrips = readScopedLocalTrips(currentUser);
+
+            // Redirect to login only if user has no token AND no saved guest trips
+            if (!token && localTrips.length === 0) {
+                window.location.replace("login.html");
+                return;
+            }
+
             // Load backend trips if logged in
             let backendTrips = [];
+            let backendLoaded = false;
             if (token) {
                 try {
                     const res = await AirCastAPI.request("/trips/");
                     if (Array.isArray(res)) {
                         backendTrips = res;
+                        backendLoaded = true;
                     }
                 } catch (tripsError) {
                     console.warn("Could not load backend trips:", tripsError);
@@ -568,16 +618,13 @@
                         tripsError.message.toLowerCase().includes("401")
                     ) {
                         AirCastAPI.clearToken();
-                        if (localTrips.length === 0) {
-                            window.location.replace("login.html");
-                            return;
-                        }
+                        window.location.replace("login.html");
+                        return;
                     }
                 }
             }
 
             // Load destination names
-            let destinationMap = new Map();
             try {
                 const destinations = await AirCastAPI.request("/destinations/?limit=500");
                 if (Array.isArray(destinations)) {
@@ -599,22 +646,24 @@
                 }
             });
 
-            // Merge trips: backendTrips + any localTrips not already present in backend
+            // Merge trips safely:
+            // When logged in and backend responded, backend is source of truth;
+            // only keep offline "local_" trips that explicitly belong to this user.
             const combinedTrips = [...backendTrips];
             const backendKeys = new Set(backendTrips.map(t => `${t.destination_id}_${t.start_date}`));
             const backendIds = new Set(backendTrips.map(t => String(t.id)));
 
             localTrips.forEach(lt => {
                 const key = `${lt.destination_id}_${lt.start_date}`;
-                if (!backendKeys.has(key) && !backendIds.has(String(lt.id))) {
+                const belongsToCurrentUser = !currentUser || (lt.user_id !== undefined && lt.user_id !== null && String(lt.user_id) === String(currentUser.id));
+                const isOfflineOnly = String(lt.id).startsWith("local_");
+                if ((!token || !backendLoaded || isOfflineOnly) && belongsToCurrentUser && !backendKeys.has(key) && !backendIds.has(String(lt.id))) {
                     combinedTrips.push(lt);
                 }
             });
 
-            // Keep localStorage updated with merged trips
-            try {
-                localStorage.setItem("aircast_saved_trips", JSON.stringify(combinedTrips));
-            } catch (_) {}
+            // Keep this user's scoped localStorage synced
+            writeScopedLocalTrips(combinedTrips, currentUser);
 
             tripGrid.replaceChildren();
 

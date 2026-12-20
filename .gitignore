@@ -32,5 +32,15 @@ Thumbs.db
 
 # Temporary files
 *.tmp
-models/aqi_regression/random_forest_regressor.pkl 
 .env 
+
+# Node dependencies
+node_modules/
+
+# Deployment: exclude research and unused model artifacts
+model_trained/
+xkdr_air_quality_2020_2025/
+imp/
+xdr/
+xkdr_audit_output/
+AirCast_city_day_synthetic_extended_2015_2025.csv

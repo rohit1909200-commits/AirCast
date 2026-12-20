@@ -1,9 +1,15 @@
-
 const API_BASE_URL = (() => {
-    const host = (typeof window !== "undefined" && window.location && window.location.hostname)
-        ? window.location.hostname
-        : "127.0.0.1";
-    return `http://${host}:8000/api`;
+    const hostname = window.location.hostname;
+
+    const isLocal =
+        hostname === "localhost" ||
+        hostname === "127.0.0.1";
+
+    if (isLocal) {
+        return `http://${hostname}:8000/api`;
+    }
+
+    return "https://YOUR-RENDER-SERVICE.onrender.com/api";
 })();
 
 const AirCastAPI = {
@@ -18,6 +24,50 @@ const AirCastAPI = {
     clearToken() {
         sessionStorage.removeItem("aircast_token");
         sessionStorage.removeItem("aircast_user");
+    },
+
+    getCachedUser() {
+        const cached = sessionStorage.getItem("aircast_user");
+        if (!cached) return null;
+        try {
+            return JSON.parse(cached);
+        } catch (_) {
+            return null;
+        }
+    },
+
+    getSavedTripsKey(user = null) {
+        const resolvedUser = user || this.getCachedUser();
+        if (resolvedUser && resolvedUser.id !== undefined && resolvedUser.id !== null) {
+            return `aircast_saved_trips_user_${resolvedUser.id}`;
+        }
+        return "aircast_saved_trips_guest";
+    },
+
+    getSavedTrips(user = null) {
+        const resolvedUser = user || this.getCachedUser();
+        const key = this.getSavedTripsKey(resolvedUser);
+        try {
+            const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+            if (!Array.isArray(parsed)) return [];
+            if (resolvedUser && resolvedUser.id !== undefined && resolvedUser.id !== null) {
+                return parsed.filter(
+                    t => t && (t.user_id === undefined || t.user_id === null || String(t.user_id) === String(resolvedUser.id))
+                );
+            }
+            return parsed;
+        } catch (_) {
+            return [];
+        }
+    },
+
+    setSavedTrips(trips, user = null) {
+        const key = this.getSavedTripsKey(user);
+        try {
+            localStorage.setItem(key, JSON.stringify(Array.isArray(trips) ? trips : []));
+            // Clear legacy shared unscoped key so trips can never leak between accounts
+            localStorage.removeItem("aircast_saved_trips");
+        } catch (_) {}
     },
 
     async request(endpoint, options = {}) {
@@ -73,6 +123,7 @@ const AirCastAPI = {
         });
 
         this.setToken(data.access_token);
+
         try {
             await this.getCurrentUser(true);
         } catch (_) {}
@@ -83,14 +134,18 @@ const AirCastAPI = {
     async getCurrentUser(forceRefresh = false) {
         if (!forceRefresh) {
             const cached = sessionStorage.getItem("aircast_user");
+
             if (cached) {
                 try {
                     return JSON.parse(cached);
                 } catch (_) {}
             }
         }
+
         const user = await this.request("/auth/me");
+
         sessionStorage.setItem("aircast_user", JSON.stringify(user));
+
         return user;
     },
 

@@ -437,8 +437,8 @@
     </div>
 </main>
 
-<script src="js/api.js"></script>
-<script src="js/navbar.js"></script>
+<script src="js/api.js?v=2"></script>
+<script src="js/navbar.js?v=2"></script>
 
 <script>
 const params = new URLSearchParams(window.location.search);
@@ -572,10 +572,10 @@ async function loadTrip() {
         } catch (_) {}
     }
 
-    // 3. Fallback to localStorage ('aircast_saved_trips')
+    // 3. Fallback to user-scoped localStorage
     if (!currentTrip) {
         try {
-            const stored = JSON.parse(localStorage.getItem("aircast_saved_trips") || "[]");
+            const stored = AirCastAPI.getSavedTrips();
             if (Array.isArray(stored) && stored.length > 0) {
                 const match = (tripId ? stored.find(t => String(t.id) === String(tripId)) : null)
                     || (requestedDestinationId ? stored.find(t => String(t.destination_id) === String(requestedDestinationId)) : null)

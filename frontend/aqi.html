@@ -558,8 +558,8 @@
     </div>
 </main>
 
-<script src="js/api.js"></script>
-<script src="js/navbar.js"></script>
+<script src="js/api.js?v=2"></script>
+<script src="js/navbar.js?v=2"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", initializeAQIPage);
@@ -906,7 +906,7 @@ async function loadMLTripReport(destination) {
 
         if (!trip) {
             try {
-                const stored = JSON.parse(localStorage.getItem("aircast_saved_trips") || "[]");
+                const stored = AirCastAPI.getSavedTrips();
                 if (Array.isArray(stored)) {
                     trip = stored.find(t => String(t.id) === String(tripId)) ||
                            stored.find(t => String(t.destination_id) === String(destinationId));
